@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>viral-fsm-architect — Claude Skill for Consumer Virality &amp; Notion Publishing</title>
+  <meta name="description" content="A zero-dependency Claude Skill that audits any codebase into an Absorbing Markov Chain, fits high-variance Bayesian Beta posteriors, unbinds heavy-tailed viral nodes with dynamic quotas, and publishes reports to Notion." />
+  <style>
+    :root {
+      --bg: #0f0d0b;
+      --surface: #191512;
+      --surface-2: #221c18;
+      --border: rgba(246, 240, 228, 0.12);
+      --fg: #f6f0e4;
+      --muted: #b5a898;
+      --accent: #e8b86d;
+      --warm: #e06d44;
+      --green: #6ce0a6;
+      --serif: Georgia, "Times New Roman", serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #241c16 0%, var(--bg) 55%);
+      color: var(--fg);
+      font-family: var(--sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 84px; }
+    .nav {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 44px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 14px; color: var(--accent); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--warm); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: var(--muted); }
+    .hero { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center; margin-bottom: 56px; }
+    @media (max-width: 840px) { .hero { grid-template-columns: 1fr; } }
+    .eyebrow {
+      display: inline-block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--accent); padding: 5px 12px; border-radius: 999px;
+      background: rgba(232, 184, 109, 0.1); border: 1px solid rgba(232, 184, 109, 0.28); margin-bottom: 16px;
+    }
+    h1 { font-family: var(--serif); font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 16px; font-weight: 400; }
+    .lead { font-size: 17px; color: var(--muted); max-width: 58ch; margin-bottom: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 12px;
+      font-size: 14px; font-weight: 600; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--fg); cursor: pointer; transition: transform 0.12s, border-color 0.12s;
+    }
+    .btn:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); color: #1a1410; border-color: var(--accent); }
+    .video-shell {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column; align-items: center;
+    }
+    .video-frame {
+      width: 100%; max-width: 300px; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden;
+      background: #14110f; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .video-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .video-caption { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 10px; text-align: center; }
+    .section { margin-top: 56px; }
+    .section h2 { font-family: var(--serif); font-size: 30px; font-weight: 400; margin-bottom: 10px; }
+    .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 22px; max-width: 68ch; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .kpi .label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi .val { font-family: var(--mono); font-size: 28px; font-weight: 700; margin-top: 6px; }
+    .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); }
+    th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .scroll-x { overflow-x: auto; }
+    .sim-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 18px 0; }
+    .sim-controls label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+    .sim-controls .top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; }
+    .sim-controls .top strong { color: var(--fg); }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .preset-btn {
+      font-family: var(--mono); font-size: 12px; padding: 6px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--fg); cursor: pointer;
+    }
+    .preset-btn.active { background: var(--accent); color: #1a1410; border-color: var(--accent); font-weight: 700; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn {
+      font-family: var(--mono); font-size: 12px; padding: 8px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); cursor: pointer;
+    }
+    .tab-btn.active { color: var(--fg); border-color: var(--accent); background: rgba(232, 184, 109, 0.12); }
+    pre {
+      background: #110e0c; border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+      overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; color: #eae2d3;
+      max-height: 460px; overflow-y: auto;
+    }
+    .code-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
+    .footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <div class="brand"><span class="dot"></span>viral-fsm-architect</div>
+      <div class="nav-links">
+        <a href="#simulator">Interactive Simulator</a>
+        <a href="#results">Quill Case Study</a>
+        <a href="#skill">Install &amp; Skill Files</a>
+        <a href="/viral-fsm-architect.tar.gz" download>Download .tar.gz</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Claude Skill · Absorbing Markov Chain + Notion Publisher</span>
+        <h1>Turn any consumer viral loop into a solvable Markov process.</h1>
+        <p class="lead">
+          <strong>viral-fsm-architect</strong> is a zero-dependency Claude Skill that audits a real codebase, maps every recipient state and absorbing leak, fits high-variance Bayesian Beta posteriors without overfitting tiny pilots, unbinds heavy-tailed connectors with dynamic Proof-of-Care quotas, and publishes the full report directly to Notion.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="/viral-fsm-architect.tar.gz" download>Download Skill Bundle (.tar.gz)</a>
+          <a class="btn" href="#skill">Browse SKILL.md &amp; Scripts</a>
+          <a class="btn" href="#simulator">Run Live Simulator</a>
+        </div>
+      </div>
+
+      <div class="video-shell">
+        <div class="video-frame" id="video-container">
+          <!--VIDEO_SLOT-->
+          <div style="padding:24px;text-align:center;">
+            <div style="font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:0.08em;margin-bottom:10px;">1080×1920 PRODUCT FILM</div>
+            <div style="font-family:var(--serif);font-size:24px;margin-bottom:10px;">Narrated Demo Video</div>
+            <p style="font-size:13px;color:var(--muted);">Recorded in Kartik's cloned ElevenLabs voice with synchronized word-timed visuals. Updating live as render completes.</p>
+          </div>
+          <!--/VIDEO_SLOT-->
+        </div>
+        <div class="video-caption">1080×1920 · ElevenLabs v3 + Score · Frame-Timed</div>
+      </div>
+    </section>
+
+    <section id="simulator" class="section">
+      <h2>Live Bayesian Markov &amp; Quota-Censoring Simulator</h2>
+      <p class="section-sub">
+        Explore how static invite caps right-censor heavy-tailed connectors versus Dynamic Proof-of-Care replenishment (<code>F₀=6, +1 on open, +2 on reply</code>) across 400 quasi-Monte Carlo posterior worlds seeded from <code>S₀</code> contacts.
+      </p>
+      <div class="card">
+        <div class="preset-row">
+          <button class="preset-btn" data-preset="r0">Regime 0: Current App</button>
+          <button class="preset-btn" data-preset="r1">Regime 1: IG Unblocked</button>
+          <button class="preset-btn active" data-preset="r2">Regime 2: Full Viral + Dynamic Quota</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="label">Effective R₀ (P50)</div>
+            <div class="val" id="kpi-r0" style="color:var(--green)">0.85</div>
+            <div class="sub" id="kpi-r0-ci">80% CI: [0.43 – 1.50]</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Posterior P(R₀ &gt; 1)</div>
+            <div class="val" id="kpi-pr1">36%</div>
+            <div class="sub">Supercritical breakout prob</div>
+          </div>
+          <div class="kpi">
+            <div class="label">2-Wave Total Quills</div>
+            <div class="val" id="kpi-quills">1,197</div>
+            <div class="sub" id="kpi-quills-ci">80% CI: [501 – 4,676]</div>
+          </div>
+          <div class="kpi">
+            <div class="label">Nodes Bounded</div>
+            <div class="val" id="kpi-bnd" style="color:var(--accent)">0.2%</div>
+            <div class="sub">Heavy-tail connectors clipped</div>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <label>
+            <span class="top"><span>Quota Policy</span><strong id="lbl-quota">Dynamic (F₀=6)</strong></span>
+            <input id="sl-quota" type="range" min="0" max="5" step="1" value="5" />
+          </label>
+          <label>
+            <span class="top"><span>On-Quill Reply Capture γ</span><strong id="lbl-gamma">68%</strong></span>
+            <input id="sl-gamma" type="range" min="15" max="85" step="1" value="68" />
+          </label>
+          <label>
+            <span class="top"><span>Reply → Outbound Bridge</span><strong id="lbl-bridge">50%</strong></span>
+            <input id="sl-bridge" type="range" min="8" max="68" step="1" value="50" />
+          </label>
+          <label>
+            <span class="top"><span>Seed Circle S₀</span><strong id="lbl-seeds">250</strong></span>
+            <input id="sl-seeds" type="range" min="100" max="500" step="25" value="250" />
+          </label>
+        </div>
+
+        <svg id="fan-svg" viewBox="0 0 800 220" style="width:100%;height:auto;display:block;margin-top:10px;"></svg>
+      </div>
+    </section>
+
+    <section id="results" class="section">
+      <h2>Case Study: Auditing Quill (10,000-World Bayesian Simulation)</h2>
+      <p class="section-sub">
+        Holding underlying human holiday warmth constant (<code>ρ_human ~ Beta(5.5, 4.5)</code>) and discounting a tiny <code>1/6</code> prototype pilot with Power-Prior <code>λ=0.5</code> so posteriors preserve wide variance:
+      </p>
+      <div class="card scroll-x">
+        <table>
+          <thead>
+            <tr>
+              <th>Architectural Regime</th>
+              <th>Recipient→Giver c (P50)</th>
+              <th>E[N] / Giver</th>
+              <th>R₀ Median [P10–P90]</th>
+              <th>P(R₀ &gt; 1)</th>
+              <th>2-Wave Sends (S₀=250)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Regime 0: Current Deployed Codebase</strong></td>
+              <td>1.22%</td>
+              <td>2.84</td>
+              <td>0.03 [0.01 – 0.09]</td>
+              <td>0.0%</td>
+              <td>259</td>
+            </tr>
+            <tr>
+              <td><strong>Regime 1: IG WebView Unblock + Hybrid Reply + Guest Outbound</strong></td>
+              <td>7.69%</td>
+              <td>3.47</td>
+              <td>0.23 [0.10 – 0.44]</td>
+              <td>0.1%</td>
+              <td>339</td>
+            </tr>
+            <tr style="background:rgba(108,224,166,0.08)">
+              <td><strong style="color:var(--green)">Regime 2: Gratitude Trio + Dynamic Proof-of-Care Quota + Push</strong></td>
+              <td><strong>14.18%</strong></td>
+              <td><strong>6.99</strong></td>
+              <td><strong style="color:var(--green)">0.85 [0.43 – 1.50]</strong></td>
+              <td><strong style="color:var(--green)">36.4%</strong></td>
+              <td><strong>1,197 (mean 2,237)</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="skill" class="section">
+      <h2>Claude Skill Package &amp; Notion Integration</h2>
+      <p class="section-sub">
+        Drop <code>viral-fsm-architect/</code> into your Claude skills folder (<code>~/.claude/skills/</code> or project <code>skills/</code>). Zero external Python dependencies — runs on stdlib Python 3.10+ and publishes directly to Notion via <code>post_to_notion.py</code> or Notion MCP.
+      </p>
+      <div class="card">
+        <div class="code-head">
+          <div class="tabs">
+            <button class="tab-btn active" data-file="/skill/SKILL.md">SKILL.md</button>
+            <button class="tab-btn" data-file="/skill/scripts/simulate_virality.py">scripts/simulate_virality.py</button>
+            <button class="tab-btn" data-file="/skill/scripts/post_to_notion.py">scripts/post_to_notion.py</button>
+            <button class="tab-btn" data-file="/skill/references/message_mining_schema.json">references/message_mining_schema.json</button>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn" id="copy-btn" style="padding:8px 14px;font-size:12px;">Copy File</button>
+            <a class="btn" id="raw-link" href="/skill/SKILL.md" target="_blank" style="padding:8px 14px;font-size:12px;">Raw</a>
+          </div>
+        </div>
+        <pre id="code-view">Loading SKILL.md…</pre>
+
+        <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border);">
+          <div style="font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:8px;">QUICKSTART: SIMULATE + PUBLISH TO NOTION</div>
+          <pre style="max-height:none;">curl -sL https://viral-fsm-architect.vercel.app/viral-fsm-architect.tar.gz | tar -xz
+python3 viral-fsm-architect/scripts/simulate_virality.py --seeds 250 --trials 10000 --output /tmp/report.json
+NOTION_API_KEY="ntn_..." python3 viral-fsm-architect/scripts/post_to_notion.py \
+  --input /tmp/report.json \
+  --title "Quill Virality FSM &amp; Bayesian Simulation" \
+  --parent-page-id "&lt;YOUR_NOTION_PAGE_ID&gt;"</pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Built with <strong>viral-fsm-architect</strong> &amp; <strong>product-video</strong> Claude Skills</span>
+      <span><a href="/viral-fsm-architect.tar.gz" download>Download Skill (.tar.gz)</a> · <a href="/skill/SKILL.md">SKILL.md</a></span>
+    </footer>
+  </div>
+
+  <script>
+    // ---- Skill file viewer ----
+    const codeView = document.getElementById("code-view");
+    const rawLink = document.getElementById("raw-link");
+    const copyBtn = document.getElementById("copy-btn");
+    let currentCode = "";
+
+    async function loadFile(url) {
+      codeView.textContent = "Loading " + url + "…";
+      rawLink.href = url;
+      try {
+        const r = await fetch(url);
+        currentCode = await r.text();
+        codeView.textContent = currentCode;
+      } catch (e) {
+        codeView.textContent = "Failed to load file: " + e.message;
+      }
+    }
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        loadFile(b.dataset.file);
+      });
+    });
+    copyBtn.addEventListener("click", async () => {
+      if (!currentCode) return;
+      await navigator.clipboard.writeText(currentCode);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => (copyBtn.textContent = "Copy File"), 1500);
+    });
+    loadFile("/skill/SKILL.md");
+
+    // ---- Interactive Bayesian Simulator ----
+    const QUOTA_MODES = [
+      { label: "F=3 Static", retain: 0.498, bounded: "34.2%" },
+      { label: "F=5 Static", retain: 0.627, bounded: "23.8%" },
+      { label: "F=10 Static", retain: 0.811, bounded: "11.9%" },
+      { label: "F=15 Static", retain: 0.909, bounded: "6.7%" },
+      { label: "F=25 Static", retain: 0.986, bounded: "1.3%" },
+      { label: "Dynamic (F₀=6)", retain: 0.997, bounded: "0.2%" }
+    ];
+    const PRESETS = {
+      r0: { quota: 1, gamma: 30, bridge: 14, seeds: 250 },
+      r1: { quota: 2, gamma: 58, bridge: 37, seeds: 250 },
+      r2: { quota: 5, gamma: 68, bridge: 50, seeds: 250 }
+    };
+    const slQuota = document.getElementById("sl-quota");
+    const slGamma = document.getElementById("sl-gamma");
+    const slBridge = document.getElementById("sl-bridge");
+    const slSeeds = document.getElementById("sl-seeds");
+
+    const N_DRAWS = 400;
+    const Z1 = [], Z2 = [], Z3 = [];
+    function invNorm(p) {
+      const a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924];
+      const b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857];
+      const q = p - 0.5;
+      if (Math.abs(q) <= 0.425) {
+        const r = 0.180625 - q * q;
+        return q * (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5]) / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+      }
+      const r = Math.sqrt(-Math.log(q < 0 ? p : 1 - p));
+      return (q < 0 ? -1 : 1) * (2.3212128 * r - 0.887275) / (1 + 0.371 * r);
+    }
+    function halton(i, base) {
+      let res = 0, f = 1 / base;
+      while (i > 0) { res += f * (i % base); i = Math.floor(i / base); f /= base; }
+      return Math.min(0.995, Math.max(0.005, res));
+    }
+    for (let i = 1; i <= N_DRAWS; i++) {
+      Z1.push(invNorm(halton(i, 2)));
+      Z2.push(invNorm(halton(i, 3)));
+      Z3.push(invNorm(halton(i, 5)));
+    }
+    const logit = (p) => Math.log(p / (1 - p));
+    const sig = (x) => 1 / (1 + Math.exp(-x));
+    const quant = (arr, q) => {
+      const s = arr.slice().sort((a, b) => a - b);
+      const idx = (s.length - 1) * q, lo = Math.floor(idx), hi = Math.ceil(idx);
+      return lo === hi ? s[lo] : s[lo] * (hi - idx) + s[hi] * (idx - lo);
+    };
+
+    function simulate() {
+      const qm = QUOTA_MODES[Number(slQuota.value)];
+      const gamma = Number(slGamma.value) / 100;
+      const bridge = Number(slBridge.value) / 100;
+      const S0 = Number(slSeeds.value);
+      const arch = Math.max(0, Math.min(1, (bridge - 0.14) / 0.36));
+      const edUnb = 4.1 + 3.0 * arch;
+      const pPeakM = 0.47 + 0.17 * arch;
+      const nyeR = 0.12 + 0.33 * arch;
+
+      document.getElementById("lbl-quota").textContent = qm.label;
+      document.getElementById("lbl-gamma").textContent = Math.round(gamma * 100) + "%";
+      document.getElementById("lbl-bridge").textContent = Math.round(bridge * 100) + "%";
+      document.getElementById("lbl-seeds").textContent = String(S0);
+      document.getElementById("kpi-bnd").textContent = qm.bounded;
+
+      const r0Arr = [], steps = [[], [], [], [], [], []];
+      for (let i = 0; i < N_DRAWS; i++) {
+        const rho = sig(logit(0.55) + 0.64 * Z1[i]);
+        const gam = sig(logit(gamma) + 0.58 * Z2[i]);
+        const brg = sig(logit(bridge) + 0.52 * Z3[i]);
+        const pPeak = sig(logit(pPeakM) + 0.25 * Z1[i]);
+        const cTot = pPeak * (rho * gam * brg + (1 - rho) * (0.10 + 0.15 * arch) * (0.25 + 0.20 * arch));
+        const en = edUnb * qm.retain * Math.exp(0.20 * Z2[i]);
+        r0Arr.push(cTot * en * 0.85);
+        let curQ = S0, totQ = S0, totS = 0;
+        steps[0].push(totQ);
+        for (let g = 0; g < 4; g++) {
+          const sG = curQ * cTot * (1 - Math.min(0.85, 0.15 * (0.7 + 0.35 * g)));
+          totS += sG; curQ = sG * en; totQ += curQ;
+          steps[g + 1].push(totQ);
+        }
+        const nyeQ = (1 + totS) * nyeR * 0.6 * en;
+        const nyeS2 = nyeQ * cTot * 0.805;
+        steps[5].push(totQ + nyeQ + nyeS2 * 0.7 * en);
+      }
+
+      const r0p10 = quant(r0Arr, 0.10), r0p50 = quant(r0Arr, 0.50), r0p90 = quant(r0Arr, 0.90);
+      const pr1 = Math.round(100 * r0Arr.filter((x) => x > 1).length / N_DRAWS);
+      const p10 = steps.map((a) => quant(a, 0.10)), p50 = steps.map((a) => quant(a, 0.50)), p90 = steps.map((a) => quant(a, 0.90));
+
+      const r0El = document.getElementById("kpi-r0");
+      r0El.textContent = r0p50.toFixed(2);
+      r0El.style.color = r0p50 >= 0.75 ? "var(--green)" : "var(--accent)";
+      document.getElementById("kpi-r0-ci").textContent = `80% CI: [${r0p10.toFixed(2)} – ${r0p90.toFixed(2)}]`;
+      document.getElementById("kpi-pr1").textContent = pr1 + "%";
+      document.getElementById("kpi-quills").textContent = Math.round(p50[5]).toLocaleString();
+      document.getElementById("kpi-quills-ci").textContent = `80% CI: [${Math.round(p10[5]).toLocaleString()} – ${Math.round(p90[5]).toLocaleString()}]`;
+
+      const svg = document.getElementById("fan-svg");
+      const W = 800, H = 220, padL = 56, padR = 20, padT = 16, padB = 30;
+      const cw = W - padL - padR, ch = H - padT - padB;
+      const yMax = Math.max(S0 * 2.2, p90[5] * 1.06);
+      const xAt = (i) => padL + (i / 5) * cw;
+      const yAt = (v) => padT + ch - Math.min(1, Math.max(0, v / yMax)) * ch;
+      const labels = ["Seed (S₀)", "Gen 1", "Gen 2", "Gen 3", "Gen 4", "+ NYE Wave"];
+      const area = [...p90.map((v, i) => `${xAt(i)},${yAt(v)}`), ...p10.map((v, i) => `${xAt(i)},${yAt(v)}`).reverse()].join(" ");
+      const med = p50.map((v, i) => `${xAt(i)},${yAt(v)}`).join(" ");
+      const ticks = [0, 0.5, 1].map((f) => {
+        const val = Math.round(yMax * f), y = yAt(val);
+        return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="rgba(246,240,228,0.1)" stroke-dasharray="4 4"/>
+                <text x="${padL-8}" y="${y+4}" text-anchor="end" font-size="12" fill="#b5a898">${val >= 1000 ? (val/1000).toFixed(1)+'k' : val}</text>`;
+      }).join("");
+      const xLabs = labels.map((l, i) => `<text x="${xAt(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#b5a898">${l}</text>`).join("");
+      const dots = p50.map((v, i) => `<circle cx="${xAt(i)}" cy="${yAt(v)}" r="4.5" fill="#e8b86d"/>`).join("");
+      svg.innerHTML = `${ticks}<polygon points="${area}" fill="rgba(232,184,109,0.18)"/><polyline points="${med}" fill="none" stroke="#e8b86d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}${xLabs}`;
+    }
+
+    document.querySelectorAll(".preset-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".preset-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        const p = PRESETS[b.dataset.preset];
+        slQuota.value = p.quota; slGamma.value = p.gamma; slBridge.value = p.bridge; slSeeds.value = p.seeds;
+        simulate();
+      });
+    });
+    [slQuota, slGamma, slBridge, slSeeds].forEach((el) => el.addEventListener("input", () => {
+      document.querySelectorAll(".preset-btn").forEach((x) => x.classList.remove("active"));
+      simulate();
+    }));
+    simulate();
+  </script>
+</body>
+</html>

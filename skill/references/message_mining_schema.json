@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "description": "Anonymized contact-level messaging summary for calibrating human reciprocity priors (rho_human), cycle latency, and super-connector seed ranking without exporting raw private message bodies.",
+  "holidays_analyzed": [
+    "thanksgiving_2024",
+    "xmas_2024",
+    "nye_2024",
+    "thanksgiving_2025",
+    "xmas_2025",
+    "nye_2025",
+    "thanksgiving_2026"
+  ],
+  "contacts": [
+    {
+      "contact_hash": "sha256_or_alias",
+      "primary_channel": "instagram_dm | whatsapp | imessage",
+      "tie_tier": "close_friend | family | acquaintance | professional",
+      "active_dm_thread": true,
+      "user_initiated_holiday_msgs": 4,
+      "contact_responded_in_kind": 3,
+      "contact_reaction_only": 1,
+      "contact_initiated_holiday_first": 2,
+      "median_reply_latency_hours": 3.4,
+      "reply_effort_profile": "emoji_or_short | multi_sentence | voice_note_or_media",
+      "ever_sent_voice_note_in_thread": true,
+      "shared_group_cluster_id": "college_friends"
+    }
+  ]
+}
