@@ -3,26 +3,30 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>viral-fsm-architect — Claude Skill for Consumer Virality &amp; Notion Publishing</title>
-  <meta name="description" content="A zero-dependency Claude Skill that audits any codebase into an Absorbing Markov Chain, fits high-variance Bayesian Beta posteriors, unbinds heavy-tailed viral nodes with dynamic quotas, and publishes reports to Notion." />
+  <title>Viral FSM Architect — Submission #6 · Notion Hack: Build Your GTM Hub</title>
+  <meta name="description" content="Stop guessing if your referral loop works. Audit real codebases into an Absorbing Markov Chain, unbind top connectors with dynamic quotas, and publish a human-reviewed GTM Action Plan straight to Notion." />
   <style>
     :root {
-      --bg: #0f0d0b;
-      --surface: #191512;
+      --bg: #0e0c0a;
+      --surface: #181411;
       --surface-2: #221c18;
+      --surface-3: #2a231d;
       --border: rgba(246, 240, 228, 0.12);
-      --fg: #f6f0e4;
-      --muted: #b5a898;
+      --border-strong: rgba(232, 184, 109, 0.34);
+      --fg: #f7f1e6;
+      --muted: #b8aa99;
       --accent: #e8b86d;
       --warm: #e06d44;
       --green: #6ce0a6;
+      --blue: #7ab8ff;
       --serif: Georgia, "Times New Roman", serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      background: radial-gradient(circle at 50% 0%, #241c16 0%, var(--bg) 55%);
+      background: radial-gradient(ellipse 80% 45% at 50% 0%, #271e17 0%, var(--bg) 58%);
       color: var(--fg);
       font-family: var(--sans);
       line-height: 1.55;
@@ -30,68 +34,237 @@
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 84px; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.9em;
+      background: rgba(246, 240, 228, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #f3dfc0;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 20px 88px; }
+
+    /* Navigation */
     .nav {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 44px;
+      gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 36px;
     }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 14px; color: var(--accent); }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--warm); }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; color: var(--muted); }
-    .hero { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: center; margin-bottom: 56px; }
-    @media (max-width: 840px) { .hero { grid-template-columns: 1fr; } }
+    .brand-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--fg); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--warm); box-shadow: 0 0 12px rgba(224, 109, 68, 0.7); }
+    .id-pill {
+      font-family: var(--mono); font-size: 11px; color: #1a1410; background: var(--accent);
+      padding: 3px 9px; border-radius: 999px; font-weight: 700; letter-spacing: 0.03em;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; font-size: 13.5px; color: var(--muted); }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--fg); text-decoration: none; }
+    .nav-links a.nav-dl {
+      color: var(--accent); border: 1px solid var(--border-strong); padding: 6px 12px;
+      border-radius: 9px; font-family: var(--mono); font-size: 12px;
+    }
+    .nav-links a.nav-dl:hover { background: rgba(232, 184, 109, 0.12); }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.28fr 0.72fr; gap: 36px; align-items: center; margin-bottom: 48px; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; gap: 28px; } }
     .eyebrow {
-      display: inline-block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--accent); padding: 5px 12px; border-radius: 999px;
-      background: rgba(232, 184, 109, 0.1); border: 1px solid rgba(232, 184, 109, 0.28); margin-bottom: 16px;
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--accent); padding: 6px 12px; border-radius: 999px;
+      background: rgba(232, 184, 109, 0.1); border: 1px solid rgba(232, 184, 109, 0.3); margin-bottom: 16px;
     }
-    h1 { font-family: var(--serif); font-size: clamp(34px, 5vw, 54px); line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 16px; font-weight: 400; }
-    .lead { font-size: 17px; color: var(--muted); max-width: 58ch; margin-bottom: 24px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    h1 {
+      font-family: var(--serif); font-size: clamp(34px, 4.8vw, 54px); line-height: 1.07;
+      letter-spacing: -0.02em; margin-bottom: 16px; font-weight: 400;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    .lead { font-size: 17.5px; color: #dcd0c0; max-width: 56ch; margin-bottom: 22px; line-height: 1.55; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+      margin-bottom: 24px; max-width: 560px;
+    }
+    @media (max-width: 520px) { .hero-stats { grid-template-columns: 1fr; } }
+    .hstat {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 12px 14px;
+    }
+    .hstat .num { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--green); }
+    .hstat .lbl { font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 12px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 17px; border-radius: 12px;
       font-size: 14px; font-weight: 600; border: 1px solid var(--border); background: var(--surface-2);
-      color: var(--fg); cursor: pointer; transition: transform 0.12s, border-color 0.12s;
+      color: var(--fg); cursor: pointer; transition: transform 0.12s, border-color 0.12s, background 0.12s;
     }
     .btn:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
     .btn.primary { background: var(--accent); color: #1a1410; border-color: var(--accent); }
+    .btn.primary:hover { background: #f0c682; }
+    .btn.subtle { background: transparent; color: var(--muted); }
+    .btn.subtle:hover { color: var(--fg); }
+
+    /* Video Shell */
     .video-shell {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 14px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); display: flex; flex-direction: column; align-items: center;
+      background: linear-gradient(180deg, #1d1814 0%, #14100d 100%);
+      border: 1px solid var(--border); border-radius: 22px; padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; align-items: center;
     }
     .video-frame {
-      width: 100%; max-width: 300px; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden;
-      background: #14110f; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+      width: 100%; max-width: 292px; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden;
+      background: #120f0d; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
       position: relative;
     }
     .video-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .video-caption { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 10px; text-align: center; }
-    .section { margin-top: 56px; }
-    .section h2 { font-family: var(--serif); font-size: 30px; font-weight: 400; margin-bottom: 10px; }
-    .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 22px; max-width: 68ch; }
+
+    /* Sections */
+    .section { margin-top: 60px; scroll-margin-top: 24px; }
+    .section-kicker {
+      font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent); margin-bottom: 6px;
+    }
+    .section h2 { font-family: var(--serif); font-size: clamp(26px, 3.2vw, 34px); font-weight: 400; margin-bottom: 10px; line-height: 1.15; }
+    .section-sub { color: var(--muted); font-size: 15.5px; margin-bottom: 22px; max-width: 72ch; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
     }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px; }
+
+    /* KSSTO Grid */
+    .kssto-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
+    }
+    @media (max-width: 980px) { .kssto-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .kssto-grid { grid-template-columns: 1fr; } }
+    .kssto-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 16px;
+      display: flex; flex-direction: column; gap: 10px; position: relative;
+    }
+    .kssto-card.highlight { border-color: rgba(108, 224, 166, 0.35); background: linear-gradient(180deg, rgba(108, 224, 166, 0.06) 0%, var(--surface) 60%); }
+    .kssto-head { display: flex; align-items: center; gap: 10px; }
+    .kssto-badge {
+      width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--mono); font-size: 14px; font-weight: 800; color: #1a1410; background: var(--accent); flex-shrink: 0;
+    }
+    .kssto-card.highlight .kssto-badge { background: var(--green); }
+    .kssto-title { font-weight: 700; font-size: 14.5px; color: var(--fg); }
+    .kssto-role { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kssto-body { font-size: 13.2px; color: #d4c8b8; line-height: 1.5; }
+    .kssto-foot {
+      margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
+      font-family: var(--mono); font-size: 11px; color: var(--accent);
+    }
+    .kssto-card.highlight .kssto-foot { color: var(--green); }
+
+    /* Notion Input -> Output Preview */
+    .io-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 18px; align-items: start; }
+    @media (max-width: 900px) { .io-grid { grid-template-columns: 1fr; } }
+    .io-stack { display: flex; flex-direction: column; gap: 14px; }
+    .io-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    }
+    .io-box.guardrail {
+      border-color: rgba(108, 224, 166, 0.34);
+      background: linear-gradient(180deg, rgba(108, 224, 166, 0.07) 0%, var(--surface) 100%);
+    }
+    .io-tag {
+      display: inline-block; font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.07em; color: var(--accent); margin-bottom: 8px;
+    }
+    .io-box.guardrail .io-tag { color: var(--green); }
+    .io-box h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 8px; color: var(--fg); }
+    .io-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #d7cbb9; }
+    .io-list li { display: flex; gap: 9px; align-items: flex-start; }
+    .io-list .ic { color: var(--accent); font-family: var(--mono); font-weight: 700; flex-shrink: 0; }
+    .io-box.guardrail .io-list .ic { color: var(--green); }
+
+    /* Notion Page Mockup */
+    .notion-window {
+      background: #191919; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px;
+      overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .notion-bar {
+      background: #202020; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .notion-crumb { font-size: 12px; color: #a7a7a7; display: flex; align-items: center; gap: 6px; font-family: var(--sans); }
+    .notion-crumb strong { color: #ececec; font-weight: 600; }
+    .notion-tabs { display: flex; gap: 6px; }
+    .ntab {
+      font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.12); background: #262626; color: #b6b6b6; cursor: pointer;
+    }
+    .ntab.active { background: var(--accent); color: #1a1410; border-color: var(--accent); font-weight: 700; }
+    .notion-body { padding: 20px 22px 22px; color: #ebebeb; font-size: 13.5px; }
+    .notion-title { font-size: 20px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+    .notion-callout {
+      background: #252525; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px;
+      padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px;
+      font-size: 13px; color: #e2e2e2;
+    }
+    .notion-h3 { font-size: 13.5px; font-weight: 700; color: #d8d8d8; margin: 14px 0 8px; letter-spacing: 0.01em; }
+    .notion-mini-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 14px; }
+    .notion-mini-table th, .notion-mini-table td {
+      padding: 7px 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;
+    }
+    .notion-mini-table th { background: #242424; color: #b8b8b8; font-family: var(--mono); font-size: 10.5px; }
+    .notion-mini-table tr.win { background: rgba(108, 224, 166, 0.1); }
+    .fsm-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 11px 12px;
+      background: #141414; border: 1px solid rgba(255,255,255,0.09); border-radius: 10px;
+      font-family: var(--mono); font-size: 11px; margin-bottom: 14px;
+    }
+    .fsm-node { background: #262626; border: 1px solid rgba(255,255,255,0.14); padding: 4px 8px; border-radius: 6px; color: #f0f0f0; }
+    .fsm-node.leak { background: rgba(224, 109, 68, 0.16); border-color: rgba(224, 109, 68, 0.45); color: #ffab8e; }
+    .fsm-node.win { background: rgba(108, 224, 166, 0.15); border-color: rgba(108, 224, 166, 0.45); color: #8af0bd; }
+    .fsm-arr { color: #8c8c8c; }
+    .notion-checks { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12.6px; color: #d6d6d6; }
+    .notion-checks li { display: flex; gap: 8px; align-items: flex-start; }
+    .notion-checks .chk { color: var(--green); font-family: var(--mono); font-weight: 700; }
+    .notion-json-wrap { display: none; }
+    .notion-json-wrap pre { max-height: 390px; border: none; border-radius: 0; background: #141414; }
+    .sync-pill {
+      display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10.5px;
+      color: var(--green); background: rgba(108, 224, 166, 0.12); border: 1px solid rgba(108, 224, 166, 0.3);
+      padding: 3px 8px; border-radius: 999px; margin-left: auto;
+    }
+
+    /* Simulator */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 22px; }
     .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
     .kpi .label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
     .kpi .val { font-family: var(--mono); font-size: 28px; font-weight: 700; margin-top: 6px; }
     .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); }
-    th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-    .scroll-x { overflow-x: auto; }
-    .sim-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 18px 0; }
-    .sim-controls label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+    .sim-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin: 18px 0; }
+    .sim-controls label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--muted); }
     .sim-controls .top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; }
     .sim-controls .top strong { color: var(--fg); }
-    input[type="range"] { width: 100%; accent-color: var(--accent); }
-    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .sim-controls .hint { font-size: 11.5px; color: #9a8d7e; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
     .preset-btn {
-      font-family: var(--mono); font-size: 12px; padding: 6px 12px; border-radius: 8px;
+      font-family: var(--mono); font-size: 12px; padding: 7px 12px; border-radius: 9px;
       border: 1px solid var(--border); background: var(--surface-2); color: var(--fg); cursor: pointer;
     }
     .preset-btn.active { background: var(--accent); color: #1a1410; border-color: var(--accent); font-weight: 700; }
+
+    /* 3-Minute Demo Companion */
+    .demo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 820px) { .demo-grid { grid-template-columns: 1fr; } }
+    .demo-step {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .demo-time {
+      font-family: var(--mono); font-size: 11.5px; color: var(--accent); font-weight: 700;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .demo-step h3 { font-size: 17px; font-weight: 700; color: var(--fg); }
+    .demo-step p { font-size: 13.8px; color: #d1c4b4; line-height: 1.5; }
+
+    /* Tables & Code */
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    table.data-table th, table.data-table td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); }
+    table.data-table th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .scroll-x { overflow-x: auto; }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .tab-btn {
       font-family: var(--mono); font-size: 12px; padding: 8px 12px; border-radius: 10px;
@@ -101,35 +274,60 @@
     pre {
       background: #110e0c; border: 1px solid var(--border); border-radius: 12px; padding: 16px;
       overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; color: #eae2d3;
-      max-height: 460px; overflow-y: auto;
+      max-height: 440px; overflow-y: auto;
     }
     .code-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
-    .footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer {
+      margin-top: 68px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px;
+      color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <nav class="nav">
-      <div class="brand"><span class="dot"></span>viral-fsm-architect</div>
+      <div class="brand-group">
+        <div class="brand"><span class="dot"></span>viral-fsm-architect</div>
+        <span class="id-pill">Submission ID #6</span>
+      </div>
       <div class="nav-links">
-        <a href="#simulator">Interactive Simulator</a>
-        <a href="#results">Quill Case Study</a>
-        <a href="#skill">Install &amp; Skill Files</a>
-        <a href="/viral-fsm-architect.tar.gz" download>Download .tar.gz</a>
+        <a href="#kssto">KSSTO Blueprint</a>
+        <a href="#notion-output">Notion Output</a>
+        <a href="#simulator">Live Simulator</a>
+        <a href="#demo-script">3-Min Demo</a>
+        <a href="#skill">Skill Files</a>
+        <a class="nav-dl" href="/viral-fsm-architect.tar.gz" download>Download .tar.gz</a>
       </div>
     </nav>
 
+    <!-- HERO -->
     <section class="hero">
       <div>
-        <span class="eyebrow">Claude Skill · Absorbing Markov Chain + Notion Publisher</span>
-        <h1>Turn any consumer viral loop into a solvable Markov process.</h1>
+        <span class="eyebrow">Notion Hack: Build Your GTM Hub · Submission ID #6 · Track: Attract &amp; Convert</span>
+        <h1>Stop guessing if your <em>referral loop</em> works.</h1>
         <p class="lead">
-          <strong>viral-fsm-architect</strong> is a zero-dependency Claude Skill that audits a real codebase, maps every recipient state and absorbing leak, fits high-variance Bayesian Beta posteriors without overfitting tiny pilots, unbinds heavy-tailed connectors with dynamic Proof-of-Care quotas, and publishes the full report directly to Notion.
+          Turn every recipient into your next customer acquisition channel. <strong>viral-fsm-architect</strong> audits your real codebase, exposes the exact leaks killing growth, unbinds your top connectors with dynamic quotas, and ships a human-reviewed GTM Action Plan straight to <strong>Notion</strong>.
         </p>
+
+        <div class="hero-stats" aria-label="Verified Quill Case Study Impact">
+          <div class="hstat">
+            <div class="num">0.03 → 0.85</div>
+            <div class="lbl">Median viral R₀ (+28× lift, 36.4% breakout odds)</div>
+          </div>
+          <div class="hstat">
+            <div class="num">259 → 1,197</div>
+            <div class="lbl">2-wave customers from 250 seed contacts</div>
+          </div>
+          <div class="hstat">
+            <div class="num">23.8% → 0.2%</div>
+            <div class="lbl">Top connectors blocked by static invite caps</div>
+          </div>
+        </div>
+
         <div class="cta-row">
-          <a class="btn primary" href="/viral-fsm-architect.tar.gz" download>Download Skill Bundle (.tar.gz)</a>
-          <a class="btn" href="#skill">Browse SKILL.md &amp; Scripts</a>
-          <a class="btn" href="#simulator">Run Live Simulator</a>
+          <a class="btn primary" href="#simulator">Try Live Simulator</a>
+          <a class="btn" href="#notion-output">See Notion GTM Output</a>
+          <a class="btn subtle" href="/viral-fsm-architect.tar.gz" download>Download Skill (.tar.gz)</a>
         </div>
       </div>
 
@@ -141,20 +339,227 @@
           </video>
           <!--/VIDEO_SLOT-->
         </div>
-        <div class="video-caption">1080×1920 · ElevenLabs v3 + Score · Frame-Timed</div>
+        <div class="video-caption">60s Narrated Demo · 1080×1920 · Watch With Sound</div>
       </div>
     </section>
 
+    <!-- KSSTO FRAMEWORK -->
+    <section id="kssto" class="section">
+      <div class="section-kicker">One Workflow That Gets Your Next Customer · Attract + Convert</div>
+      <h2>The KSSTO GTM Hub Blueprint</h2>
+      <p class="section-sub">
+        Built natively for the <strong>Notion Hack: Build Your GTM Hub</strong> architecture — connecting real codebase knowledge, live funnel state, and an honest Bayesian skill directly into a human-reviewed Notion workspace.
+      </p>
+      <div class="kssto-grid">
+        <div class="kssto-card">
+          <div class="kssto-head">
+            <span class="kssto-badge">K</span>
+            <div>
+              <div class="kssto-title">Knowledge</div>
+              <div class="kssto-role">What it reads</div>
+            </div>
+          </div>
+          <p class="kssto-body">
+            Quill's real codebase routes, share &amp; reply handlers, quota rules (<code>lib/quota.ts</code>), and holiday reciprocity priors.
+          </p>
+          <div class="kssto-foot">Grounded in real code</div>
+        </div>
+
+        <div class="kssto-card">
+          <div class="kssto-head">
+            <span class="kssto-badge">S</span>
+            <div>
+              <div class="kssto-title">State</div>
+              <div class="kssto-role">Live funnel truth</div>
+            </div>
+          </div>
+          <p class="kssto-body">
+            <code>1/6</code> prototype pilot, <code>18.5%</code> off-platform IG DM reply leak (<code>A5</code>), and a static 5-quill cap clipping <code>23.8%</code> of super-connectors.
+          </p>
+          <div class="kssto-foot">Exposes hidden leaks</div>
+        </div>
+
+        <div class="kssto-card">
+          <div class="kssto-head">
+            <span class="kssto-badge">S</span>
+            <div>
+              <div class="kssto-title">Skill</div>
+              <div class="kssto-role">3 rules + guardrail</div>
+            </div>
+          </div>
+          <p class="kssto-body">
+            1) Map FSM leaks, 2) Simulate 10k Bayesian worlds, 3) Rank code fixes by R₀ lift. <strong>Ask-Instead-of-Guessing:</strong> discounts tiny pilots (<code>λ=0.5</code>) &amp; asks for anonymized data.
+          </p>
+          <div class="kssto-foot">Zero hallucinated K-factors</div>
+        </div>
+
+        <div class="kssto-card">
+          <div class="kssto-head">
+            <span class="kssto-badge">T</span>
+            <div>
+              <div class="kssto-title">Trigger</div>
+              <div class="kssto-role">When it runs</div>
+            </div>
+          </div>
+          <p class="kssto-body">
+            <strong>Manual</strong> before any holiday or launch wave, or <strong>Routine</strong> weekly after each new recipient cohort batch finishes.
+          </p>
+          <div class="kssto-foot">Repeatable GTM cadence</div>
+        </div>
+
+        <div class="kssto-card highlight">
+          <div class="kssto-head">
+            <span class="kssto-badge">O</span>
+            <div>
+              <div class="kssto-title">Output</div>
+              <div class="kssto-role">Notion GTM Hub</div>
+            </div>
+          </div>
+          <p class="kssto-body">
+            Publishes a human-reviewed <strong>Notion page</strong> (KPI Callout, Regime Table, Mermaid FSM, Ranked Roadmap) via <code>post_to_notion.py</code> or Notion MCP.
+          </p>
+          <div class="kssto-foot">Never sends outreach autonomously</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INPUT -> NOTION OUTPUT + TEST CHECK 05 -->
+    <section id="notion-output" class="section">
+      <div class="section-kicker">Section 06: Input → Output → What Was Checked</div>
+      <h2>What Goes In → What Lands in Your Notion GTM Hub</h2>
+      <p class="section-sub">
+        Every run produces a real, structured Notion page your growth and engineering team can review in 60 seconds — complete with honest uncertainty bands and ranked code edits.
+      </p>
+
+      <div class="io-grid">
+        <div class="io-stack">
+          <div class="io-box">
+            <span class="io-tag">1 · What Goes In</span>
+            <h3>Real Codebase + Cohort State (Privacy-Safe)</h3>
+            <ul class="io-list">
+              <li><span class="ic">→</span><span><strong>Target Repo Audit:</strong> Scans invite routes, auth walls, WebView reply flows, and quota caps (e.g., <code>lib/quota.ts</code>).</span></li>
+              <li><span class="ic">→</span><span><strong>Pilot &amp; Cohort Signals:</strong> Ingests small pilot counts (<code>1/6</code>) or optional anonymized contact stats via <code>message_mining_schema.json</code> — never raw DM text.</span></li>
+              <li><span class="ic">→</span><span><strong>Zero-Dependency Engine:</strong> Runs 10,000 Bayesian Monte Carlo worlds in stdlib Python 3.10+ and calls Notion API directly.</span></li>
+            </ul>
+          </div>
+
+          <div class="io-box guardrail">
+            <span class="io-tag">Test Check (05) · Ask Instead of Guessing</span>
+            <h3>Built-in Guardrails Against AI Overconfidence</h3>
+            <ul class="io-list">
+              <li><span class="ic">✓</span><span><strong>Never overfits tiny pilots:</strong> Discounts Quill's <code>1/6</code> prototype using Power-Prior <code>λ=0.5</code> so Notion shows an honest 80% band (<code>0.43–1.50</code>) instead of a fake point estimate.</span></li>
+              <li><span class="ic">✓</span><span><strong>Asks when data is missing:</strong> If funnel drop-offs or messaging logs aren't provided, pauses and requests anonymized counts rather than fabricating conversion rates.</span></li>
+              <li><span class="ic">✓</span><span><strong>Human-in-the-loop review:</strong> Writes a prioritized engineering &amp; GTM plan to Notion for human sign-off — never sends messages or alters live quotas autonomously.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="notion-window" aria-label="Live Notion GTM Hub Output Preview">
+          <div class="notion-bar">
+            <div class="notion-crumb">
+              <span>Notion</span> <span>/</span> <span>GTM Hub</span> <span>/</span> <strong>Quill Virality FSM Report</strong>
+            </div>
+            <div class="notion-tabs">
+              <button class="ntab active" id="ntab-render" type="button">Rendered Page</button>
+              <button class="ntab" id="ntab-json" type="button">Notion Blocks JSON</button>
+            </div>
+          </div>
+
+          <div class="notion-body" id="notion-rendered">
+            <div class="notion-title">
+              <span>📈</span>
+              <span>Quill Virality FSM &amp; Bayesian Simulation</span>
+              <span class="sync-pill" id="notion-sync-badge">Synced w/ Simulator</span>
+            </div>
+
+            <div class="notion-callout">
+              <span>📈</span>
+              <div id="notion-callout-text">
+                <strong>Seeds S₀=250 · 10,000 Bayesian MC worlds</strong> · Target Regime R₀ median: <strong>0.85</strong> [P10–P90: 0.43–1.50] · <strong>P(R₀ &gt; 1) = 36%</strong> · 2-Wave Sends: <strong>1,197</strong>
+              </div>
+            </div>
+
+            <div class="notion-h3">Regime Comparison (P50 &amp; 80% Posterior Band)</div>
+            <table class="notion-mini-table">
+              <thead>
+                <tr>
+                  <th>Regime</th>
+                  <th>Conv c</th>
+                  <th>E[N]</th>
+                  <th>R₀ [P10–P90]</th>
+                  <th>2-Wave</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>0 · Current App</td>
+                  <td>1.22%</td>
+                  <td>2.84</td>
+                  <td>0.03 [0.01–0.09]</td>
+                  <td>259</td>
+                </tr>
+                <tr>
+                  <td>1 · IG Unblocked</td>
+                  <td>7.69%</td>
+                  <td>3.47</td>
+                  <td>0.23 [0.10–0.44]</td>
+                  <td>339</td>
+                </tr>
+                <tr class="win">
+                  <td><strong>2 · Viral + Dynamic Quota</strong></td>
+                  <td><strong>14.18%</strong></td>
+                  <td><strong>6.99</strong></td>
+                  <td><strong>0.85 [0.43–1.50]</strong></td>
+                  <td><strong>1,197</strong></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="notion-h3">Absorbing Markov Chain (Mermaid Block)</div>
+            <div class="fsm-strip" aria-label="Absorbing Markov Chain flow">
+              <span class="fsm-node">S0 Created</span>
+              <span class="fsm-arr">→</span>
+              <span class="fsm-node">S3 Listening</span>
+              <span class="fsm-arr">→</span>
+              <span class="fsm-node">S4 Peak</span>
+              <span class="fsm-arr">→</span>
+              <span class="fsm-node leak">A5 Leak: IG DM (18.5%)</span>
+              <span class="fsm-arr">|</span>
+              <span class="fsm-node win">S6 In-App Reply</span>
+              <span class="fsm-arr">→</span>
+              <span class="fsm-node win">S8 Trio Composer</span>
+              <span class="fsm-arr">→</span>
+              <span class="fsm-node win">S9 Dynamic Quota Cascade</span>
+            </div>
+
+            <div class="notion-h3">Ranked Action Roadmap (For Human Review)</div>
+            <ul class="notion-checks">
+              <li><span class="chk">[1]</span><span><strong>Hybrid Voice/Text In-App Reply:</strong> Capture IG/WhatsApp WebView reciprocators before they bounce to native DM (plugs <code>A5</code>).</span></li>
+              <li><span class="chk">[2]</span><span><strong>Guest-First Outbound Send:</strong> Remove passkey <code>403</code> wall before first outbound share.</span></li>
+              <li><span class="chk">[3]</span><span><strong>Gratitude Trio Queue:</strong> Prompt 3 recipients post-reply to lift unconstrained degree <code>E[D]</code>.</span></li>
+              <li><span class="chk">[4]</span><span><strong>Dynamic Proof-of-Care Quota:</strong> Start at <code>F₀=6</code>, restore <code>+1</code> on open, <code>+2</code> on reply (99.7% unbounded, bot-capped at 6).</span></li>
+            </ul>
+          </div>
+
+          <div class="notion-json-wrap" id="notion-json-wrap">
+            <pre id="notion-json-pre"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE SIMULATOR -->
     <section id="simulator" class="section">
+      <div class="section-kicker">Interactive Proof · Adjust Any Lever Below</div>
       <h2>Live Bayesian Markov &amp; Quota-Censoring Simulator</h2>
       <p class="section-sub">
-        Explore how static invite caps right-censor heavy-tailed connectors versus Dynamic Proof-of-Care replenishment (<code>F₀=6, +1 on open, +2 on reply</code>) across 400 quasi-Monte Carlo posterior worlds seeded from <code>S₀</code> contacts.
+        Drag the sliders to see how static invite caps clip your best connectors versus <strong>Dynamic Proof-of-Care</strong> replenishment (<code>F₀=6, +1 on open, +2 on reply</code>) across 400 quasi-Monte Carlo posterior worlds. Changes sync live to the Notion KPI Callout above.
       </p>
       <div class="card">
         <div class="preset-row">
-          <button class="preset-btn" data-preset="r0">Regime 0: Current App</button>
-          <button class="preset-btn" data-preset="r1">Regime 1: IG Unblocked</button>
-          <button class="preset-btn active" data-preset="r2">Regime 2: Full Viral + Dynamic Quota</button>
+          <button class="preset-btn" data-preset="r0" type="button">Regime 0: Current App</button>
+          <button class="preset-btn" data-preset="r1" type="button">Regime 1: IG Unblocked</button>
+          <button class="preset-btn active" data-preset="r2" type="button">Regime 2: Full Viral + Dynamic Quota</button>
         </div>
 
         <div class="kpi-grid">
@@ -174,42 +579,80 @@
             <div class="sub" id="kpi-quills-ci">80% CI: [501 – 4,676]</div>
           </div>
           <div class="kpi">
-            <div class="label">Nodes Bounded</div>
+            <div class="label">Connectors Clipped</div>
             <div class="val" id="kpi-bnd" style="color:var(--accent)">0.2%</div>
-            <div class="sub">Heavy-tail connectors clipped</div>
+            <div class="sub">Heavy-tail senders capped</div>
           </div>
         </div>
 
         <div class="sim-controls">
           <label>
-            <span class="top"><span>Quota Policy</span><strong id="lbl-quota">Dynamic (F₀=6)</strong></span>
+            <span class="top"><span>Invite Quota Policy</span><strong id="lbl-quota">Dynamic (F₀=6)</strong></span>
             <input id="sl-quota" type="range" min="0" max="5" step="1" value="5" />
+            <span class="hint">Static cap vs. earned replenishment</span>
           </label>
           <label>
-            <span class="top"><span>On-Quill Reply Capture γ</span><strong id="lbl-gamma">68%</strong></span>
+            <span class="top"><span>In-App Reply Capture γ</span><strong id="lbl-gamma">68%</strong></span>
             <input id="sl-gamma" type="range" min="15" max="85" step="1" value="68" />
+            <span class="hint">Replies kept in-app vs. leaking to IG/WA</span>
           </label>
           <label>
-            <span class="top"><span>Reply → Outbound Bridge</span><strong id="lbl-bridge">50%</strong></span>
+            <span class="top"><span>Reply → New Send Bridge</span><strong id="lbl-bridge">50%</strong></span>
             <input id="sl-bridge" type="range" min="8" max="68" step="1" value="50" />
+            <span class="hint">Repliers who send a new outbound invite</span>
           </label>
           <label>
             <span class="top"><span>Seed Circle S₀</span><strong id="lbl-seeds">250</strong></span>
             <input id="sl-seeds" type="range" min="100" max="500" step="25" value="250" />
+            <span class="hint">Initial contacts receiving Wave 1</span>
           </label>
         </div>
 
-        <svg id="fan-svg" viewBox="0 0 800 220" style="width:100%;height:auto;display:block;margin-top:10px;"></svg>
+        <svg id="fan-svg" viewBox="0 0 800 220" style="width:100%;height:auto;display:block;margin-top:10px;" role="img" aria-label="Posterior viral growth fan chart"></svg>
       </div>
     </section>
 
-    <section id="results" class="section">
-      <h2>Case Study: Auditing Quill (10,000-World Bayesian Simulation)</h2>
+    <!-- 3-MINUTE DEMO COMPANION -->
+    <section id="demo-script" class="section">
+      <div class="section-kicker">Built for the 3-Minute Live Demo</div>
+      <h2>30s Problem · 90s Live Run · 60s Checked &amp; Changed</h2>
       <p class="section-sub">
-        Holding underlying human holiday warmth constant (<code>ρ_human ~ Beta(5.5, 4.5)</code>) and discounting a tiny <code>1/6</code> prototype pilot with Power-Prior <code>λ=0.5</code> so posteriors preserve wide variance:
+        Everything a voter or judge needs to evaluate Submission #6 in three crisp beats.
+      </p>
+      <div class="demo-grid">
+        <div class="demo-step">
+          <span class="demo-time">0:00 – 0:30 · THE PROBLEM</span>
+          <h3>Hidden leaks silently kill referral loops</h3>
+          <p>
+            On Quill's deployed app, <code>18.5%</code> of recipients reply off-platform in Instagram DMs and a static 5-invite cap blocks <code>23.8%</code> of our best connectors — pinning viral <code>R₀</code> at <strong>0.03</strong>.
+          </p>
+        </div>
+        <div class="demo-step">
+          <span class="demo-time">0:30 – 2:00 · THE LIVE RUN</span>
+          <h3>Audit repo → Simulate 10k worlds → Ship to Notion</h3>
+          <p>
+            Run <code>viral-fsm-architect</code> on the repo, stress-test Dynamic Proof-of-Care quotas live in the simulator above, and run <code>post_to_notion.py</code> to publish the KPI Callout, Mermaid FSM, and ranked engineering roadmap straight into Notion.
+          </p>
+        </div>
+        <div class="demo-step">
+          <span class="demo-time">2:00 – 3:00 · CHECKED &amp; CHANGED</span>
+          <h3>Honest uncertainty, privacy-safe, human-reviewed</h3>
+          <p>
+            Verified <strong>Ask-Instead-of-Guessing</strong> on the tiny <code>1/6</code> pilot (Power-Prior <code>λ=0.5</code>), enforced anonymized schemas, and kept humans in control in Notion — lifting median <code>R₀</code> from <strong>0.03 → 0.85</strong> and 2-wave volume from <strong>259 → 1,197</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASE STUDY TABLE -->
+    <section id="results" class="section">
+      <div class="section-kicker">Full Benchmark · 10,000 Posterior Worlds</div>
+      <h2>Case Study: Auditing Quill's Viral Loop</h2>
+      <p class="section-sub">
+        Holding underlying human holiday warmth constant (<code>ρ_human ~ Beta(5.5, 4.5)</code>) and discounting the <code>1/6</code> prototype pilot with Power-Prior <code>λ=0.5</code> so credible bands stay honest:
       </p>
       <div class="card scroll-x">
-        <table>
+        <table class="data-table">
           <thead>
             <tr>
               <th>Architectural Regime</th>
@@ -250,28 +693,30 @@
       </div>
     </section>
 
+    <!-- SKILL PACKAGE & QUICKSTART -->
     <section id="skill" class="section">
-      <h2>Claude Skill Package &amp; Notion Integration</h2>
+      <div class="section-kicker">Zero External Dependencies · Stdlib Python 3.10+</div>
+      <h2>Install the Claude Skill &amp; Notion Publisher</h2>
       <p class="section-sub">
-        Drop <code>viral-fsm-architect/</code> into your Claude skills folder (<code>~/.claude/skills/</code> or project <code>skills/</code>). Zero external Python dependencies — runs on stdlib Python 3.10+ and publishes directly to Notion via <code>post_to_notion.py</code> or Notion MCP.
+        Drop <code>viral-fsm-architect/</code> into <code>~/.claude/skills/</code> or your project's <code>skills/</code> folder. Works out of the box with Notion Internal Integration tokens (<code>post_to_notion.py</code>) or Notion MCP.
       </p>
       <div class="card">
         <div class="code-head">
           <div class="tabs">
-            <button class="tab-btn active" data-file="/skill/SKILL.md">SKILL.md</button>
-            <button class="tab-btn" data-file="/skill/scripts/simulate_virality.py">scripts/simulate_virality.py</button>
-            <button class="tab-btn" data-file="/skill/scripts/post_to_notion.py">scripts/post_to_notion.py</button>
-            <button class="tab-btn" data-file="/skill/references/message_mining_schema.json">references/message_mining_schema.json</button>
+            <button class="tab-btn active" data-file="/skill/SKILL.md" type="button">SKILL.md</button>
+            <button class="tab-btn" data-file="/skill/scripts/simulate_virality.py" type="button">scripts/simulate_virality.py</button>
+            <button class="tab-btn" data-file="/skill/scripts/post_to_notion.py" type="button">scripts/post_to_notion.py</button>
+            <button class="tab-btn" data-file="/skill/references/message_mining_schema.json" type="button">references/message_mining_schema.json</button>
           </div>
           <div style="display:flex;gap:8px;">
-            <button class="btn" id="copy-btn" style="padding:8px 14px;font-size:12px;">Copy File</button>
-            <a class="btn" id="raw-link" href="/skill/SKILL.md" target="_blank" style="padding:8px 14px;font-size:12px;">Raw</a>
+            <button class="btn" id="copy-btn" type="button" style="padding:8px 14px;font-size:12px;">Copy File</button>
+            <a class="btn" id="raw-link" href="/skill/SKILL.md" target="_blank" rel="noopener" style="padding:8px 14px;font-size:12px;">Raw</a>
           </div>
         </div>
         <pre id="code-view">Loading SKILL.md…</pre>
 
         <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border);">
-          <div style="font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:8px;">QUICKSTART: SIMULATE + PUBLISH TO NOTION</div>
+          <div style="font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:8px;">QUICKSTART: SIMULATE + PUBLISH TO NOTION GTM HUB</div>
           <pre style="max-height:none;">curl -sL https://viral-fsm-architect.vercel.app/viral-fsm-architect.tar.gz | tar -xz
 python3 viral-fsm-architect/scripts/simulate_virality.py --seeds 250 --trials 10000 --output /tmp/report.json
 NOTION_API_KEY="ntn_..." python3 viral-fsm-architect/scripts/post_to_notion.py \
@@ -283,8 +728,8 @@ NOTION_API_KEY="ntn_..." python3 viral-fsm-architect/scripts/post_to_notion.py \
     </section>
 
     <footer class="footer">
-      <span>Built with <strong>viral-fsm-architect</strong> &amp; <strong>product-video</strong> Claude Skills</span>
-      <span><a href="/viral-fsm-architect.tar.gz" download>Download Skill (.tar.gz)</a> · <a href="/skill/SKILL.md">SKILL.md</a></span>
+      <span><strong>Submission ID #6 · Viral FSM Architect</strong> · Notion Hack: Build Your GTM Hub (Miami)</span>
+      <span><a href="/viral-fsm-architect.tar.gz" download>Download Skill (.tar.gz)</a> · <a href="/skill/SKILL.md">SKILL.md</a> · <a href="https://github.com/ckartik/viral-fsm-architect" target="_blank" rel="noopener">GitHub Repo</a></span>
     </footer>
   </div>
 
@@ -300,6 +745,7 @@ NOTION_API_KEY="ntn_..." python3 viral-fsm-architect/scripts/post_to_notion.py \
       rawLink.href = url;
       try {
         const r = await fetch(url);
+        if (!r.ok) throw new Error("HTTP " + r.status);
         currentCode = await r.text();
         codeView.textContent = currentCode;
       } catch (e) {
@@ -315,11 +761,36 @@ NOTION_API_KEY="ntn_..." python3 viral-fsm-architect/scripts/post_to_notion.py \
     });
     copyBtn.addEventListener("click", async () => {
       if (!currentCode) return;
-      await navigator.clipboard.writeText(currentCode);
-      copyBtn.textContent = "Copied!";
-      setTimeout(() => (copyBtn.textContent = "Copy File"), 1500);
+      try {
+        await navigator.clipboard.writeText(currentCode);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => (copyBtn.textContent = "Copy File"), 1500);
+      } catch (_) {
+        copyBtn.textContent = "Copy failed";
+        setTimeout(() => (copyBtn.textContent = "Copy File"), 1500);
+      }
     });
     loadFile("/skill/SKILL.md");
+
+    // ---- Notion Preview Tabs ----
+    const ntabRender = document.getElementById("ntab-render");
+    const ntabJson = document.getElementById("ntab-json");
+    const notionRendered = document.getElementById("notion-rendered");
+    const notionJsonWrap = document.getElementById("notion-json-wrap");
+    const notionJsonPre = document.getElementById("notion-json-pre");
+
+    ntabRender.addEventListener("click", () => {
+      ntabRender.classList.add("active");
+      ntabJson.classList.remove("active");
+      notionRendered.style.display = "block";
+      notionJsonWrap.style.display = "none";
+    });
+    ntabJson.addEventListener("click", () => {
+      ntabJson.classList.add("active");
+      ntabRender.classList.remove("active");
+      notionRendered.style.display = "none";
+      notionJsonWrap.style.display = "block";
+    });
 
     // ---- Interactive Bayesian Simulator ----
     const QUOTA_MODES = [
@@ -371,6 +842,25 @@ NOTION_API_KEY="ntn_..." python3 viral-fsm-architect/scripts/post_to_notion.py \
       return lo === hi ? s[lo] : s[lo] * (hi - idx) + s[hi] * (idx - lo);
     };
 
+    function updateNotionPreview(S0, r0p10, r0p50, r0p90, pr1, q50, qm) {
+      const calloutEl = document.getElementById("notion-callout-text");
+      const summaryLine = `Seeds S0=${S0} · 400 live Bayesian MC worlds · Policy: ${qm.label} · R0 median: ${r0p50.toFixed(2)} [P10–P90: ${r0p10.toFixed(2)}–${r0p90.toFixed(2)}] · P(R0>1) = ${pr1}% · 2-Wave Sends: ${Math.round(q50).toLocaleString()}`;
+      calloutEl.innerHTML =
+        `<strong>Seeds S₀=${S0} · Policy: ${qm.label}</strong> · R₀ median: <strong>${r0p50.toFixed(2)}</strong> [P10–P90: ${r0p10.toFixed(2)}–${r0p90.toFixed(2)}] · <strong>P(R₀ &gt; 1) = ${pr1}%</strong> · 2-Wave Sends: <strong>${Math.round(q50).toLocaleString()}</strong>`;
+
+      const payload = {
+        parent: { page_id: "<NOTION_GTM_HUB_PAGE_ID>" },
+        properties: { title: { title: [{ text: { content: "Quill Virality FSM & Bayesian Simulation" } }] } },
+        children: [
+          { object: "block", type: "callout", callout: { icon: { emoji: "📈" }, rich_text: [{ text: { content: summaryLine } }] } },
+          { object: "block", type: "heading_2", heading_2: { rich_text: [{ text: { content: "Regime Comparison (P50 & 80% Posterior Band)" } }] } },
+          { object: "block", type: "table", table: { table_width: 6, has_column_header: true, children: ["Regime 0: R0=0.03", "Regime 1: R0=0.23", "Regime 2: R0=0.85 [0.43–1.50]"] } },
+          { object: "block", type: "code", code: { language: "mermaid", rich_text: [{ text: { content: "flowchart TD\n  S0[Created] --> S4[Emotional Peak]\n  S4 -->|18.5%| A5[ABSORB: IG DM Leak]\n  S4 -->|in-app| S6[Hybrid Reply] --> S9[Dynamic Quota Cascade]" } }] } }
+        ]
+      };
+      notionJsonPre.textContent = JSON.stringify(payload, null, 2);
+    }
+
     function simulate() {
       const qm = QUOTA_MODES[Number(slQuota.value)];
       const gamma = Number(slGamma.value) / 100;
@@ -419,6 +909,8 @@ NOTION_API_KEY="ntn_..." python3 viral-fsm-architect/scripts/post_to_notion.py \
       document.getElementById("kpi-pr1").textContent = pr1 + "%";
       document.getElementById("kpi-quills").textContent = Math.round(p50[5]).toLocaleString();
       document.getElementById("kpi-quills-ci").textContent = `80% CI: [${Math.round(p10[5]).toLocaleString()} – ${Math.round(p90[5]).toLocaleString()}]`;
+
+      updateNotionPreview(S0, r0p10, r0p50, r0p90, pr1, p50[5], qm);
 
       const svg = document.getElementById("fan-svg");
       const W = 800, H = 220, padL = 56, padR = 20, padT = 16, padB = 30;
