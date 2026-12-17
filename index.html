@@ -136,11 +136,9 @@
       <div class="video-shell">
         <div class="video-frame" id="video-container">
           <!--VIDEO_SLOT-->
-          <div style="padding:24px;text-align:center;">
-            <div style="font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:0.08em;margin-bottom:10px;">1080×1920 PRODUCT FILM</div>
-            <div style="font-family:var(--serif);font-size:24px;margin-bottom:10px;">Narrated Demo Video</div>
-            <p style="font-size:13px;color:var(--muted);">Recorded in Kartik's cloned ElevenLabs voice with synchronized word-timed visuals. Updating live as render completes.</p>
-          </div>
+          <video controls playsinline preload="metadata" poster="/poster.jpg">
+            <source src="/demo.mp4" type="video/mp4" />
+          </video>
           <!--/VIDEO_SLOT-->
         </div>
         <div class="video-caption">1080×1920 · ElevenLabs v3 + Score · Frame-Timed</div>
