@@ -14,6 +14,27 @@ description: >
 
 Turn any referral, invite, or recipient-to-sender product flow into a rigorous **Absorbing Markov Chain + Heavy-Tailed Branching Process**, identify the exact code-level leaks suppressing $R_0$, simulate dynamic quota policies, and publish the results directly to **Notion**.
 
+## KSSTO Blueprint (`Notion Hack: Build Your GTM Hub` — Track: Attract & Convert)
+
+| Dimension | Specification |
+| --- | --- |
+| **Knowledge** | Target codebase (routes, auth gates, invite/share endpoints, quota logic), optional pilot counts ($k/n$), and optional anonymized messaging stats (`references/message_mining_schema.json`). |
+| **State** | Absorbing Markov Chain state table ($S_0 \dots S_k$ transient, $A_1 \dots A_m$ leaks), Power-Prior Bayesian Beta posteriors ($\lambda \in [0.25, 0.5]$), and simulation snapshots (`/tmp/virality_report.json`). |
+| **Skill** | `viral-fsm-architect` — audits code-level leaks, runs zero-dependency Monte Carlo & quota-censoring simulations (`scripts/simulate_virality.py`), ranks edits by $\partial R_0 / \partial \theta$, and formats a Notion report (`scripts/post_to_notion.py`). |
+| **Trigger** | Explicit on-demand user invocation when auditing a viral loop, diagnosing $R_0 < 1$, or tuning invite quotas (**zero autonomous outreach** or background firing). |
+| **Output** | **Human-in-the-loop** Notion GTM Hub page (KPI callout, Mermaid FSM diagram, P10/P50/P90 regime table, ranked Action Roadmap) published as a draft for human review before any code or quota change ships. |
+
+## Guardrails & Verification Tests (`05 · Test your skill`)
+
+- **Ask Instead of Guessing:** If required funnel telemetry, pilot counts ($k/n$), quota limits, or anonymized messaging logs are missing, **STOP and ask the user** for the missing fact instead of fabricating a point K-factor. If the user asks for a prior-only run, explicitly label every assumption and preserve wide Beta credible intervals (`P10–P90`).
+- **Privacy & Anonymization:** Never ingest, store, or publish raw private message bodies or PII (names, handles, emails, phone numbers). Require hashed contact IDs and aggregate counts matching `references/message_mining_schema.json`.
+- **Human-in-the-Loop Output:** Always publish to Notion as a reviewed draft / Action Roadmap for human sign-off. Never send outbound messages, trigger invites, or mutate production quotas autonomously.
+- **Dry-Run Verification Test:** Validate the pipeline locally without touching a live Notion workspace:
+  ```bash
+  python3 scripts/simulate_virality.py --seeds 250 --trials 1000 --output /tmp/test_report.json
+  python3 scripts/post_to_notion.py --input /tmp/test_report.json --dry-run
+  ```
+
 ## Workflow
 
 ### Step 1: Map the Codebase to an Absorbing Markov Chain (FSM)

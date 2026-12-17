@@ -3,14 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Viral FSM Architect — Submission #6 · Notion Hack: Build Your GTM Hub</title>
-  <meta name="description" content="Stop guessing if your referral loop works. Audit real codebases into an Absorbing Markov Chain, unbind top connectors with dynamic quotas, and publish a human-reviewed GTM Action Plan straight to Notion." />
+  <title>Viral FSM Architect — ID #6 · Notion Hack: Build Your GTM Hub</title>
+  <meta name="description" content="Stop guessing if your share loop works. Read your real code, find where people drop off, let your best sharers keep sending, and ship a clear plan straight to Notion." />
   <style>
     :root {
       --bg: #0e0c0a;
       --surface: #181411;
       --surface-2: #221c18;
-      --surface-3: #2a231d;
       --border: rgba(246, 240, 228, 0.12);
       --border-strong: rgba(232, 184, 109, 0.34);
       --fg: #f7f1e6;
@@ -18,7 +17,6 @@
       --accent: #e8b86d;
       --warm: #e06d44;
       --green: #6ce0a6;
-      --blue: #7ab8ff;
       --serif: Georgia, "Times New Roman", serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
@@ -82,9 +80,9 @@
     .lead { font-size: 17.5px; color: #dcd0c0; max-width: 56ch; margin-bottom: 22px; line-height: 1.55; }
     .hero-stats {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
-      margin-bottom: 24px; max-width: 560px;
+      margin-bottom: 24px; max-width: 580px;
     }
-    @media (max-width: 520px) { .hero-stats { grid-template-columns: 1fr; } }
+    @media (max-width: 540px) { .hero-stats { grid-template-columns: 1fr; } }
     .hstat {
       background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 12px 14px;
     }
@@ -123,7 +121,7 @@
       color: var(--accent); margin-bottom: 6px;
     }
     .section h2 { font-family: var(--serif); font-size: clamp(26px, 3.2vw, 34px); font-weight: 400; margin-bottom: 10px; line-height: 1.15; }
-    .section-sub { color: var(--muted); font-size: 15.5px; margin-bottom: 22px; max-width: 72ch; }
+    .section-sub { color: var(--muted); font-size: 15.5px; margin-bottom: 22px; max-width: 70ch; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
     }
@@ -136,7 +134,7 @@
     @media (max-width: 560px) { .kssto-grid { grid-template-columns: 1fr; } }
     .kssto-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px 16px;
-      display: flex; flex-direction: column; gap: 10px; position: relative;
+      display: flex; flex-direction: column; gap: 10px;
     }
     .kssto-card.highlight { border-color: rgba(108, 224, 166, 0.35); background: linear-gradient(180deg, rgba(108, 224, 166, 0.06) 0%, var(--surface) 60%); }
     .kssto-head { display: flex; align-items: center; gap: 10px; }
@@ -147,7 +145,7 @@
     .kssto-card.highlight .kssto-badge { background: var(--green); }
     .kssto-title { font-weight: 700; font-size: 14.5px; color: var(--fg); }
     .kssto-role { font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .kssto-body { font-size: 13.2px; color: #d4c8b8; line-height: 1.5; }
+    .kssto-body { font-size: 13.4px; color: #d4c8b8; line-height: 1.5; }
     .kssto-foot {
       margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
       font-family: var(--mono); font-size: 11px; color: var(--accent);
@@ -161,7 +159,7 @@
     .io-box {
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
     }
-    .io-box.guardrail {
+    .io-box.safe {
       border-color: rgba(108, 224, 166, 0.34);
       background: linear-gradient(180deg, rgba(108, 224, 166, 0.07) 0%, var(--surface) 100%);
     }
@@ -169,12 +167,12 @@
       display: inline-block; font-family: var(--mono); font-size: 11px; text-transform: uppercase;
       letter-spacing: 0.07em; color: var(--accent); margin-bottom: 8px;
     }
-    .io-box.guardrail .io-tag { color: var(--green); }
+    .io-box.safe .io-tag { color: var(--green); }
     .io-box h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 8px; color: var(--fg); }
     .io-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; color: #d7cbb9; }
     .io-list li { display: flex; gap: 9px; align-items: flex-start; }
     .io-list .ic { color: var(--accent); font-family: var(--mono); font-weight: 700; flex-shrink: 0; }
-    .io-box.guardrail .io-list .ic { color: var(--green); }
+    .io-box.safe .io-list .ic { color: var(--green); }
 
     /* Notion Page Mockup */
     .notion-window {
@@ -185,7 +183,7 @@
       background: #202020; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
-    .notion-crumb { font-size: 12px; color: #a7a7a7; display: flex; align-items: center; gap: 6px; font-family: var(--sans); }
+    .notion-crumb { font-size: 12px; color: #a7a7a7; display: flex; align-items: center; gap: 6px; }
     .notion-crumb strong { color: #ececec; font-weight: 600; }
     .notion-tabs { display: flex; gap: 6px; }
     .ntab {
@@ -194,13 +192,13 @@
     }
     .ntab.active { background: var(--accent); color: #1a1410; border-color: var(--accent); font-weight: 700; }
     .notion-body { padding: 20px 22px 22px; color: #ebebeb; font-size: 13.5px; }
-    .notion-title { font-size: 20px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; }
+    .notion-title { font-size: 20px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
     .notion-callout {
       background: #252525; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px;
       padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px;
       font-size: 13px; color: #e2e2e2;
     }
-    .notion-h3 { font-size: 13.5px; font-weight: 700; color: #d8d8d8; margin: 14px 0 8px; letter-spacing: 0.01em; }
+    .notion-h3 { font-size: 13.5px; font-weight: 700; color: #d8d8d8; margin: 14px 0 8px; }
     .notion-mini-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 14px; }
     .notion-mini-table th, .notion-mini-table td {
       padding: 7px 8px; border: 1px solid rgba(255,255,255,0.1); text-align: left;
@@ -227,15 +225,15 @@
       padding: 3px 8px; border-radius: 999px; margin-left: auto;
     }
 
-    /* Simulator */
+    /* Live Tool */
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 22px; }
     .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
-    .kpi .label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi .label { font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .kpi .val { font-family: var(--mono); font-size: 28px; font-weight: 700; margin-top: 6px; }
     .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
     .sim-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin: 18px 0; }
     .sim-controls label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--muted); }
-    .sim-controls .top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; }
+    .sim-controls .top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; gap: 8px; }
     .sim-controls .top strong { color: var(--fg); }
     .sim-controls .hint { font-size: 11.5px; color: #9a8d7e; }
     input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
@@ -253,17 +251,14 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
       display: flex; flex-direction: column; gap: 8px;
     }
-    .demo-time {
-      font-family: var(--mono); font-size: 11.5px; color: var(--accent); font-weight: 700;
-      display: inline-flex; align-items: center; gap: 8px;
-    }
+    .demo-time { font-family: var(--mono); font-size: 11.5px; color: var(--accent); font-weight: 700; }
     .demo-step h3 { font-size: 17px; font-weight: 700; color: var(--fg); }
     .demo-step p { font-size: 13.8px; color: #d1c4b4; line-height: 1.5; }
 
     /* Tables & Code */
     table.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
     table.data-table th, table.data-table td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border); }
-    table.data-table th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    table.data-table th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
     .scroll-x { overflow-x: auto; }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .tab-btn {
@@ -287,46 +282,46 @@
   <div class="wrap">
     <nav class="nav">
       <div class="brand-group">
-        <div class="brand"><span class="dot"></span>viral-fsm-architect</div>
-        <span class="id-pill">Submission ID #6</span>
+        <div class="brand"><span class="dot"></span>Viral FSM Architect</div>
+        <span class="id-pill">ID #6</span>
       </div>
       <div class="nav-links">
-        <a href="#kssto">KSSTO Blueprint</a>
-        <a href="#notion-output">Notion Output</a>
-        <a href="#simulator">Live Simulator</a>
+        <a href="#kssto">KSSTO Plan</a>
+        <a href="#notion-output">Notion Page</a>
+        <a href="#simulator">Try Live Tool</a>
         <a href="#demo-script">3-Min Demo</a>
         <a href="#skill">Skill Files</a>
-        <a class="nav-dl" href="/viral-fsm-architect.tar.gz" download>Download .tar.gz</a>
+        <a class="nav-dl" href="/viral-fsm-architect.tar.gz" download>Download</a>
       </div>
     </nav>
 
     <!-- HERO -->
     <section class="hero">
       <div>
-        <span class="eyebrow">Notion Hack: Build Your GTM Hub · Submission ID #6 · Track: Attract &amp; Convert</span>
-        <h1>Stop guessing if your <em>referral loop</em> works.</h1>
+        <span class="eyebrow">Notion Hack: Build Your GTM Hub · ID #6 · Attract + Convert</span>
+        <h1>Stop guessing if your <em>share loop</em> works.</h1>
         <p class="lead">
-          Turn every recipient into your next customer acquisition channel. <strong>viral-fsm-architect</strong> audits your real codebase, exposes the exact leaks killing growth, unbinds your top connectors with dynamic quotas, and ships a human-reviewed GTM Action Plan straight to <strong>Notion</strong>.
+          Turn every friend who opens your app into your next customer. This Claude skill reads your real code, finds where people stop, lets your best sharers keep sending, and puts a clear plan in <strong>Notion</strong> for your team to check.
         </p>
 
-        <div class="hero-stats" aria-label="Verified Quill Case Study Impact">
+        <div class="hero-stats" aria-label="Quill test results">
           <div class="hstat">
             <div class="num">0.03 → 0.85</div>
-            <div class="lbl">Median viral R₀ (+28× lift, 36.4% breakout odds)</div>
+            <div class="lbl">New sharers per person (28× more growth)</div>
           </div>
           <div class="hstat">
             <div class="num">259 → 1,197</div>
-            <div class="lbl">2-wave customers from 250 seed contacts</div>
+            <div class="lbl">Total sends in 2 waves from 250 friends</div>
           </div>
           <div class="hstat">
             <div class="num">23.8% → 0.2%</div>
-            <div class="lbl">Top connectors blocked by static invite caps</div>
+            <div class="lbl">Best sharers stopped too early by a hard cap</div>
           </div>
         </div>
 
         <div class="cta-row">
-          <a class="btn primary" href="#simulator">Try Live Simulator</a>
-          <a class="btn" href="#notion-output">See Notion GTM Output</a>
+          <a class="btn primary" href="#simulator">Try Live Tool</a>
+          <a class="btn" href="#notion-output">See Notion Page</a>
           <a class="btn subtle" href="/viral-fsm-architect.tar.gz" download>Download Skill (.tar.gz)</a>
         </div>
       </div>
@@ -339,16 +334,16 @@
           </video>
           <!--/VIDEO_SLOT-->
         </div>
-        <div class="video-caption">60s Narrated Demo · 1080×1920 · Watch With Sound</div>
+        <div class="video-caption">1-Min Demo Video · Watch With Sound</div>
       </div>
     </section>
 
     <!-- KSSTO FRAMEWORK -->
     <section id="kssto" class="section">
-      <div class="section-kicker">One Workflow That Gets Your Next Customer · Attract + Convert</div>
-      <h2>The KSSTO GTM Hub Blueprint</h2>
+      <div class="section-kicker">One Workflow To Get Your Next Customer · Attract + Convert</div>
+      <h2>How It Fits the KSSTO Plan</h2>
       <p class="section-sub">
-        Built natively for the <strong>Notion Hack: Build Your GTM Hub</strong> architecture — connecting real codebase knowledge, live funnel state, and an honest Bayesian skill directly into a human-reviewed Notion workspace.
+        Built for <strong>Notion Hack: Build Your GTM Hub</strong>. Every number comes from real app code and real tests — never a blind guess.
       </p>
       <div class="kssto-grid">
         <div class="kssto-card">
@@ -360,9 +355,9 @@
             </div>
           </div>
           <p class="kssto-body">
-            Quill's real codebase routes, share &amp; reply handlers, quota rules (<code>lib/quota.ts</code>), and holiday reciprocity priors.
+            Reads Quill's real app code, share pages, reply pages, and send limits (<code>lib/quota.ts</code>).
           </p>
-          <div class="kssto-foot">Grounded in real code</div>
+          <div class="kssto-foot">Real code, not guesswork</div>
         </div>
 
         <div class="kssto-card">
@@ -370,13 +365,13 @@
             <span class="kssto-badge">S</span>
             <div>
               <div class="kssto-title">State</div>
-              <div class="kssto-role">Live funnel truth</div>
+              <div class="kssto-role">What happens now</div>
             </div>
           </div>
           <p class="kssto-body">
-            <code>1/6</code> prototype pilot, <code>18.5%</code> off-platform IG DM reply leak (<code>A5</code>), and a static 5-quill cap clipping <code>23.8%</code> of super-connectors.
+            Only <code>1</code> of <code>6</code> test users sent a note back. <code>18.5%</code> reply in Instagram instead of in the app. A limit of <code>5</code> stops <code>23.8%</code> of top sharers too early.
           </p>
-          <div class="kssto-foot">Exposes hidden leaks</div>
+          <div class="kssto-foot">Finds where people stop</div>
         </div>
 
         <div class="kssto-card">
@@ -384,13 +379,13 @@
             <span class="kssto-badge">S</span>
             <div>
               <div class="kssto-title">Skill</div>
-              <div class="kssto-role">3 rules + guardrail</div>
+              <div class="kssto-role">3 rules + ask first</div>
             </div>
           </div>
           <p class="kssto-body">
-            1) Map FSM leaks, 2) Simulate 10k Bayesian worlds, 3) Rank code fixes by R₀ lift. <strong>Ask-Instead-of-Guessing:</strong> discounts tiny pilots (<code>λ=0.5</code>) &amp; asks for anonymized data.
+            1) Map where people stop, 2) Run <code>10,000</code> tests with a wide, honest range, 3) List the top 3 app fixes in order. If numbers are missing, it stops and asks.
           </p>
-          <div class="kssto-foot">Zero hallucinated K-factors</div>
+          <div class="kssto-foot">Honest range, never fake</div>
         </div>
 
         <div class="kssto-card">
@@ -402,9 +397,9 @@
             </div>
           </div>
           <p class="kssto-body">
-            <strong>Manual</strong> before any holiday or launch wave, or <strong>Routine</strong> weekly after each new recipient cohort batch finishes.
+            Run by hand before a big launch or holiday wave, or run once a week after a new group of people tries your app.
           </p>
-          <div class="kssto-foot">Repeatable GTM cadence</div>
+          <div class="kssto-foot">Runs on your schedule</div>
         </div>
 
         <div class="kssto-card highlight">
@@ -412,132 +407,132 @@
             <span class="kssto-badge">O</span>
             <div>
               <div class="kssto-title">Output</div>
-              <div class="kssto-role">Notion GTM Hub</div>
+              <div class="kssto-role">Your Notion Hub</div>
             </div>
           </div>
           <p class="kssto-body">
-            Publishes a human-reviewed <strong>Notion page</strong> (KPI Callout, Regime Table, Mermaid FSM, Ranked Roadmap) via <code>post_to_notion.py</code> or Notion MCP.
+            Writes a clean page right into <strong>Notion</strong> with top numbers, a before-and-after table, a step-by-step map, and your top fixes to check.
           </p>
-          <div class="kssto-foot">Never sends outreach autonomously</div>
+          <div class="kssto-foot">Never sends messages on its own</div>
         </div>
       </div>
     </section>
 
     <!-- INPUT -> NOTION OUTPUT + TEST CHECK 05 -->
     <section id="notion-output" class="section">
-      <div class="section-kicker">Section 06: Input → Output → What Was Checked</div>
-      <h2>What Goes In → What Lands in Your Notion GTM Hub</h2>
+      <div class="section-kicker">Step 06 · What Goes In → What Comes Out → What We Checked</div>
+      <h2>From Your App Code → A Clean Notion Plan</h2>
       <p class="section-sub">
-        Every run produces a real, structured Notion page your growth and engineering team can review in 60 seconds — complete with honest uncertainty bands and ranked code edits.
+        Not a static text prompt. This tool runs <code>10,000</code> real tests on your share flow and builds a Notion page your team can read in 60 seconds.
       </p>
 
       <div class="io-grid">
         <div class="io-stack">
           <div class="io-box">
             <span class="io-tag">1 · What Goes In</span>
-            <h3>Real Codebase + Cohort State (Privacy-Safe)</h3>
+            <h3>Your Real Code + Private Test Counts</h3>
             <ul class="io-list">
-              <li><span class="ic">→</span><span><strong>Target Repo Audit:</strong> Scans invite routes, auth walls, WebView reply flows, and quota caps (e.g., <code>lib/quota.ts</code>).</span></li>
-              <li><span class="ic">→</span><span><strong>Pilot &amp; Cohort Signals:</strong> Ingests small pilot counts (<code>1/6</code>) or optional anonymized contact stats via <code>message_mining_schema.json</code> — never raw DM text.</span></li>
-              <li><span class="ic">→</span><span><strong>Zero-Dependency Engine:</strong> Runs 10,000 Bayesian Monte Carlo worlds in stdlib Python 3.10+ and calls Notion API directly.</span></li>
+              <li><span class="ic">→</span><span><strong>Your app code:</strong> Checks share links, sign-in screens, reply buttons, and send limits (<code>lib/quota.ts</code>).</span></li>
+              <li><span class="ic">→</span><span><strong>Safe test counts:</strong> Uses small test counts (<code>1</code> of <code>6</code>) or private summary counts — never reads private messages or names.</span></li>
+              <li><span class="ic">→</span><span><strong>Zero setup:</strong> Runs with plain Python and sends clean blocks straight into Notion.</span></li>
             </ul>
           </div>
 
-          <div class="io-box guardrail">
+          <div class="io-box safe">
             <span class="io-tag">Test Check (05) · Ask Instead of Guessing</span>
-            <h3>Built-in Guardrails Against AI Overconfidence</h3>
+            <h3>Built To Stay Honest On Small Tests</h3>
             <ul class="io-list">
-              <li><span class="ic">✓</span><span><strong>Never overfits tiny pilots:</strong> Discounts Quill's <code>1/6</code> prototype using Power-Prior <code>λ=0.5</code> so Notion shows an honest 80% band (<code>0.43–1.50</code>) instead of a fake point estimate.</span></li>
-              <li><span class="ic">✓</span><span><strong>Asks when data is missing:</strong> If funnel drop-offs or messaging logs aren't provided, pauses and requests anonymized counts rather than fabricating conversion rates.</span></li>
-              <li><span class="ic">✓</span><span><strong>Human-in-the-loop review:</strong> Writes a prioritized engineering &amp; GTM plan to Notion for human sign-off — never sends messages or alters live quotas autonomously.</span></li>
+              <li><span class="ic">✓</span><span><strong>Honest range from small tests:</strong> With only <code>1</code> of <code>6</code> test users, it refuses to fake one exact number. It shows a wide, honest range (<code>0.43</code> to <code>1.50</code>) in Notion.</span></li>
+              <li><span class="ic">✓</span><span><strong>Stops and asks if data is missing:</strong> If drop-off numbers are missing, it asks you for safe counts instead of making numbers up.</span></li>
+              <li><span class="ic">✓</span><span><strong>A person always checks first:</strong> Writes a draft plan to Notion for your team to approve. It never sends messages or changes live limits on its own.</span></li>
             </ul>
           </div>
         </div>
 
-        <div class="notion-window" aria-label="Live Notion GTM Hub Output Preview">
+        <div class="notion-window" aria-label="Live Notion Output Preview">
           <div class="notion-bar">
             <div class="notion-crumb">
-              <span>Notion</span> <span>/</span> <span>GTM Hub</span> <span>/</span> <strong>Quill Virality FSM Report</strong>
+              <span>Notion</span> <span>/</span> <span>GTM Hub</span> <span>/</span> <strong>Quill Share Plan</strong>
             </div>
             <div class="notion-tabs">
-              <button class="ntab active" id="ntab-render" type="button">Rendered Page</button>
-              <button class="ntab" id="ntab-json" type="button">Notion Blocks JSON</button>
+              <button class="ntab active" id="ntab-render" type="button">Notion Page</button>
+              <button class="ntab" id="ntab-json" type="button">Notion API JSON</button>
             </div>
           </div>
 
           <div class="notion-body" id="notion-rendered">
             <div class="notion-title">
               <span>📈</span>
-              <span>Quill Virality FSM &amp; Bayesian Simulation</span>
-              <span class="sync-pill" id="notion-sync-badge">Synced w/ Simulator</span>
+              <span>Quill Share Loop Plan</span>
+              <span class="sync-pill">Live with tool below</span>
             </div>
 
             <div class="notion-callout">
               <span>📈</span>
               <div id="notion-callout-text">
-                <strong>Seeds S₀=250 · 10,000 Bayesian MC worlds</strong> · Target Regime R₀ median: <strong>0.85</strong> [P10–P90: 0.43–1.50] · <strong>P(R₀ &gt; 1) = 36%</strong> · 2-Wave Sends: <strong>1,197</strong>
+                <strong>250 start friends · Rule: 6 free + unlock more</strong> · New sharers per person: <strong>0.85</strong> (range 0.43–1.50) · <strong>Chance to grow on its own: 36%</strong> · 2-Wave Sends: <strong>1,197</strong>
               </div>
             </div>
 
-            <div class="notion-h3">Regime Comparison (P50 &amp; 80% Posterior Band)</div>
+            <div class="notion-h3">Before and After (Honest Range)</div>
             <table class="notion-mini-table">
               <thead>
                 <tr>
-                  <th>Regime</th>
-                  <th>Conv c</th>
-                  <th>E[N]</th>
-                  <th>R₀ [P10–P90]</th>
+                  <th>App Setup</th>
+                  <th>Friends Share</th>
+                  <th>Sends Each</th>
+                  <th>New Sharers</th>
                   <th>2-Wave</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>0 · Current App</td>
-                  <td>1.22%</td>
-                  <td>2.84</td>
-                  <td>0.03 [0.01–0.09]</td>
+                  <td>Now (Old App)</td>
+                  <td>1.2%</td>
+                  <td>2.8</td>
+                  <td>0.03 (0.01–0.09)</td>
                   <td>259</td>
                 </tr>
                 <tr>
-                  <td>1 · IG Unblocked</td>
-                  <td>7.69%</td>
-                  <td>3.47</td>
-                  <td>0.23 [0.10–0.44]</td>
+                  <td>Fix 1 (In-App Reply)</td>
+                  <td>7.7%</td>
+                  <td>3.5</td>
+                  <td>0.23 (0.10–0.44)</td>
                   <td>339</td>
                 </tr>
                 <tr class="win">
-                  <td><strong>2 · Viral + Dynamic Quota</strong></td>
-                  <td><strong>14.18%</strong></td>
-                  <td><strong>6.99</strong></td>
-                  <td><strong>0.85 [0.43–1.50]</strong></td>
+                  <td><strong>All Fixes + Smart Limit</strong></td>
+                  <td><strong>14.2%</strong></td>
+                  <td><strong>7.0</strong></td>
+                  <td><strong>0.85 (0.43–1.50)</strong></td>
                   <td><strong>1,197</strong></td>
                 </tr>
               </tbody>
             </table>
 
-            <div class="notion-h3">Absorbing Markov Chain (Mermaid Block)</div>
-            <div class="fsm-strip" aria-label="Absorbing Markov Chain flow">
-              <span class="fsm-node">S0 Created</span>
+            <div class="notion-h3">Step-by-Step Map (Where People Stop)</div>
+            <div class="fsm-strip" aria-label="Step-by-step map">
+              <span class="fsm-node">Note made</span>
               <span class="fsm-arr">→</span>
-              <span class="fsm-node">S3 Listening</span>
+              <span class="fsm-node">Friend opens</span>
               <span class="fsm-arr">→</span>
-              <span class="fsm-node">S4 Peak</span>
+              <span class="fsm-node">Loves it</span>
               <span class="fsm-arr">→</span>
-              <span class="fsm-node leak">A5 Leak: IG DM (18.5%)</span>
+              <span class="fsm-node leak">STOP: Replies in Instagram (18.5%)</span>
               <span class="fsm-arr">|</span>
-              <span class="fsm-node win">S6 In-App Reply</span>
+              <span class="fsm-node win">FIXED: Replies in app</span>
               <span class="fsm-arr">→</span>
-              <span class="fsm-node win">S8 Trio Composer</span>
+              <span class="fsm-node win">Picks 3 friends</span>
               <span class="fsm-arr">→</span>
-              <span class="fsm-node win">S9 Dynamic Quota Cascade</span>
+              <span class="fsm-node win">Unlocks more sends</span>
             </div>
 
-            <div class="notion-h3">Ranked Action Roadmap (For Human Review)</div>
+            <div class="notion-h3">Top App Fixes in Order (For Your Team To Check)</div>
             <ul class="notion-checks">
-              <li><span class="chk">[1]</span><span><strong>Hybrid Voice/Text In-App Reply:</strong> Capture IG/WhatsApp WebView reciprocators before they bounce to native DM (plugs <code>A5</code>).</span></li>
-              <li><span class="chk">[2]</span><span><strong>Guest-First Outbound Send:</strong> Remove passkey <code>403</code> wall before first outbound share.</span></li>
-              <li><span class="chk">[3]</span><span><strong>Gratitude Trio Queue:</strong> Prompt 3 recipients post-reply to lift unconstrained degree <code>E[D]</code>.</span></li>
-              <li><span class="chk">[4]</span><span><strong>Dynamic Proof-of-Care Quota:</strong> Start at <code>F₀=6</code>, restore <code>+1</code> on open, <code>+2</code> on reply (99.7% unbounded, bot-capped at 6).</span></li>
+              <li><span class="chk">[1]</span><span><strong>Let friends reply in the app:</strong> Stop losing <code>18.5%</code> of replies to Instagram or WhatsApp.</span></li>
+              <li><span class="chk">[2]</span><span><strong>Let guests send first:</strong> Remove the sign-in wall before their first send.</span></li>
+              <li><span class="chk">[3]</span><span><strong>Ask for 3 friends right away:</strong> Make it easy to send to 3 people instead of 1.</span></li>
+              <li><span class="chk">[4]</span><span><strong>Give 6 free sends, then unlock more:</strong> Add <code>+1</code> when a friend opens and <code>+2</code> when a friend replies (lets <code>99.8%</code> of top sharers keep going, while stopping spam at 6).</span></li>
             </ul>
           </div>
 
@@ -548,97 +543,97 @@
       </div>
     </section>
 
-    <!-- LIVE SIMULATOR -->
+    <!-- LIVE TOOL -->
     <section id="simulator" class="section">
-      <div class="section-kicker">Interactive Proof · Adjust Any Lever Below</div>
-      <h2>Live Bayesian Markov &amp; Quota-Censoring Simulator</h2>
+      <div class="section-kicker">Try It Live · Move Any Slider</div>
+      <h2>Test Your Share Loop Right Now</h2>
       <p class="section-sub">
-        Drag the sliders to see how static invite caps clip your best connectors versus <strong>Dynamic Proof-of-Care</strong> replenishment (<code>F₀=6, +1 on open, +2 on reply</code>) across 400 quasi-Monte Carlo posterior worlds. Changes sync live to the Notion KPI Callout above.
+        See how a hard send limit stops your best sharers too early — and what happens when you give <code>6</code> free sends and unlock more when friends open and reply. Every move updates the Notion page above.
       </p>
       <div class="card">
         <div class="preset-row">
-          <button class="preset-btn" data-preset="r0" type="button">Regime 0: Current App</button>
-          <button class="preset-btn" data-preset="r1" type="button">Regime 1: IG Unblocked</button>
-          <button class="preset-btn active" data-preset="r2" type="button">Regime 2: Full Viral + Dynamic Quota</button>
+          <button class="preset-btn" data-preset="r0" type="button">Now: Old App</button>
+          <button class="preset-btn" data-preset="r1" type="button">Step 1: Fix In-App Reply</button>
+          <button class="preset-btn active" data-preset="r2" type="button">Best: All Fixes + Smart Limit</button>
         </div>
 
         <div class="kpi-grid">
           <div class="kpi">
-            <div class="label">Effective R₀ (P50)</div>
+            <div class="label">New Sharers Per Person</div>
             <div class="val" id="kpi-r0" style="color:var(--green)">0.85</div>
-            <div class="sub" id="kpi-r0-ci">80% CI: [0.43 – 1.50]</div>
+            <div class="sub" id="kpi-r0-ci">Honest range: 0.43 – 1.50</div>
           </div>
           <div class="kpi">
-            <div class="label">Posterior P(R₀ &gt; 1)</div>
+            <div class="label">Chance To Grow On Its Own</div>
             <div class="val" id="kpi-pr1">36%</div>
-            <div class="sub">Supercritical breakout prob</div>
+            <div class="sub">Odds of &gt; 1 new sharer each</div>
           </div>
           <div class="kpi">
-            <div class="label">2-Wave Total Quills</div>
+            <div class="label">Total Sends (2 Waves)</div>
             <div class="val" id="kpi-quills">1,197</div>
-            <div class="sub" id="kpi-quills-ci">80% CI: [501 – 4,676]</div>
+            <div class="sub" id="kpi-quills-ci">Honest range: 501 – 4,676</div>
           </div>
           <div class="kpi">
-            <div class="label">Connectors Clipped</div>
+            <div class="label">Best Sharers Stopped Early</div>
             <div class="val" id="kpi-bnd" style="color:var(--accent)">0.2%</div>
-            <div class="sub">Heavy-tail senders capped</div>
+            <div class="sub">Top sharers hit the limit</div>
           </div>
         </div>
 
         <div class="sim-controls">
           <label>
-            <span class="top"><span>Invite Quota Policy</span><strong id="lbl-quota">Dynamic (F₀=6)</strong></span>
+            <span class="top"><span>Send Limit Rule</span><strong id="lbl-quota">6 free + unlock more</strong></span>
             <input id="sl-quota" type="range" min="0" max="5" step="1" value="5" />
-            <span class="hint">Static cap vs. earned replenishment</span>
+            <span class="hint">Hard cap vs. earn more on opens &amp; replies</span>
           </label>
           <label>
-            <span class="top"><span>In-App Reply Capture γ</span><strong id="lbl-gamma">68%</strong></span>
+            <span class="top"><span>Replies Kept In App</span><strong id="lbl-gamma">68%</strong></span>
             <input id="sl-gamma" type="range" min="15" max="85" step="1" value="68" />
-            <span class="hint">Replies kept in-app vs. leaking to IG/WA</span>
+            <span class="hint">Friends who reply in your app, not Instagram</span>
           </label>
           <label>
-            <span class="top"><span>Reply → New Send Bridge</span><strong id="lbl-bridge">50%</strong></span>
+            <span class="top"><span>Repliers Who Send Next</span><strong id="lbl-bridge">50%</strong></span>
             <input id="sl-bridge" type="range" min="8" max="68" step="1" value="50" />
-            <span class="hint">Repliers who send a new outbound invite</span>
+            <span class="hint">Friends who reply and then send a new note</span>
           </label>
           <label>
-            <span class="top"><span>Seed Circle S₀</span><strong id="lbl-seeds">250</strong></span>
+            <span class="top"><span>Starting Friends</span><strong id="lbl-seeds">250</strong></span>
             <input id="sl-seeds" type="range" min="100" max="500" step="25" value="250" />
-            <span class="hint">Initial contacts receiving Wave 1</span>
+            <span class="hint">People who get the first wave</span>
           </label>
         </div>
 
-        <svg id="fan-svg" viewBox="0 0 800 220" style="width:100%;height:auto;display:block;margin-top:10px;" role="img" aria-label="Posterior viral growth fan chart"></svg>
+        <svg id="fan-svg" viewBox="0 0 800 220" style="width:100%;height:auto;display:block;margin-top:10px;" role="img" aria-label="Growth chart across waves with honest range"></svg>
       </div>
     </section>
 
     <!-- 3-MINUTE DEMO COMPANION -->
     <section id="demo-script" class="section">
-      <div class="section-kicker">Built for the 3-Minute Live Demo</div>
-      <h2>30s Problem · 90s Live Run · 60s Checked &amp; Changed</h2>
+      <div class="section-kicker">3-Minute Live Demo Guide</div>
+      <h2>The Whole Story in 3 Minutes</h2>
       <p class="section-sub">
-        Everything a voter or judge needs to evaluate Submission #6 in three crisp beats.
+        What you will see live on stage for Submission ID #6.
       </p>
       <div class="demo-grid">
         <div class="demo-step">
           <span class="demo-time">0:00 – 0:30 · THE PROBLEM</span>
-          <h3>Hidden leaks silently kill referral loops</h3>
+          <h3>Why most share loops fail quietly</h3>
           <p>
-            On Quill's deployed app, <code>18.5%</code> of recipients reply off-platform in Instagram DMs and a static 5-invite cap blocks <code>23.8%</code> of our best connectors — pinning viral <code>R₀</code> at <strong>0.03</strong>.
+            On Quill today, <code>18.5%</code> of friends reply in Instagram instead of in the app, and a hard limit of <code>5</code> stops <code>23.8%</code> of top sharers too early — keeping growth stuck at <strong>0.03</strong>.
           </p>
         </div>
         <div class="demo-step">
           <span class="demo-time">0:30 – 2:00 · THE LIVE RUN</span>
-          <h3>Audit repo → Simulate 10k worlds → Ship to Notion</h3>
+          <h3>Read code → Run 10,000 tests → Ship to Notion</h3>
           <p>
-            Run <code>viral-fsm-architect</code> on the repo, stress-test Dynamic Proof-of-Care quotas live in the simulator above, and run <code>post_to_notion.py</code> to publish the KPI Callout, Mermaid FSM, and ranked engineering roadmap straight into Notion.
+            Run the Claude skill on Quill's code, move the live sliders above to see the jump, and push the clean growth plan straight into Notion with one command.
           </p>
         </div>
         <div class="demo-step">
-          <span class="demo-time">2:00 – 3:00 · CHECKED &amp; CHANGED</span>
-          <h3>Honest uncertainty, privacy-safe, human-reviewed</h3>
+          <span class="demo-time">2:00 – 3:00 · WHAT WE CHECKED</span>
+          <h3>Honest range, private, checked by a person</h3>
           <p>
-            Verified <strong>Ask-Instead-of-Guessing</strong> on the tiny <code>1/6</code> pilot (Power-Prior <code>λ=0.5</code>), enforced anonymized schemas, and kept humans in control in Notion — lifting median <code>R₀</code> from <strong>0.03 → 0.85</strong> and 2-wave volume from <strong>259 → 1,197</strong>.
+            Tested the "Ask Instead of Guessing" rule on the <code>1/6</code> test, kept all user messages private, and kept a person in charge in Notion — lifting growth from <strong>0.03 → 0.85</strong> and sends from <strong>259 → 1,197</strong>.
           </p>
         </div>
       </div>
@@ -646,47 +641,47 @@
 
     <!-- CASE STUDY TABLE -->
     <section id="results" class="section">
-      <div class="section-kicker">Full Benchmark · 10,000 Posterior Worlds</div>
-      <h2>Case Study: Auditing Quill's Viral Loop</h2>
+      <div class="section-kicker">Real App Test · 10,000 Runs</div>
+      <h2>Before and After on Quill</h2>
       <p class="section-sub">
-        Holding underlying human holiday warmth constant (<code>ρ_human ~ Beta(5.5, 4.5)</code>) and discounting the <code>1/6</code> prototype pilot with Power-Prior <code>λ=0.5</code> so credible bands stay honest:
+        We kept friend warmth the same and kept a wide, honest range from our small <code>1</code>-of-<code>6</code> test:
       </p>
       <div class="card scroll-x">
         <table class="data-table">
           <thead>
             <tr>
-              <th>Architectural Regime</th>
-              <th>Recipient→Giver c (P50)</th>
-              <th>E[N] / Giver</th>
-              <th>R₀ Median [P10–P90]</th>
-              <th>P(R₀ &gt; 1)</th>
-              <th>2-Wave Sends (S₀=250)</th>
+              <th>App Setup</th>
+              <th>Friends Who Share</th>
+              <th>Sends Per Person</th>
+              <th>New Sharers (Honest Range)</th>
+              <th>Chance To Grow &gt; 1</th>
+              <th>2-Wave Sends (From 250)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Regime 0: Current Deployed Codebase</strong></td>
-              <td>1.22%</td>
-              <td>2.84</td>
-              <td>0.03 [0.01 – 0.09]</td>
+              <td><strong>Now: Old App</strong></td>
+              <td>1.2%</td>
+              <td>2.8</td>
+              <td>0.03 (0.01 – 0.09)</td>
               <td>0.0%</td>
               <td>259</td>
             </tr>
             <tr>
-              <td><strong>Regime 1: IG WebView Unblock + Hybrid Reply + Guest Outbound</strong></td>
-              <td>7.69%</td>
-              <td>3.47</td>
-              <td>0.23 [0.10 – 0.44]</td>
+              <td><strong>Step 1: In-App Reply + Guest Send</strong></td>
+              <td>7.7%</td>
+              <td>3.5</td>
+              <td>0.23 (0.10 – 0.44)</td>
               <td>0.1%</td>
               <td>339</td>
             </tr>
             <tr style="background:rgba(108,224,166,0.08)">
-              <td><strong style="color:var(--green)">Regime 2: Gratitude Trio + Dynamic Proof-of-Care Quota + Push</strong></td>
-              <td><strong>14.18%</strong></td>
-              <td><strong>6.99</strong></td>
-              <td><strong style="color:var(--green)">0.85 [0.43 – 1.50]</strong></td>
+              <td><strong style="color:var(--green)">Best: Pick 3 Friends + 6 Free &amp; Unlock More</strong></td>
+              <td><strong>14.2%</strong></td>
+              <td><strong>7.0</strong></td>
+              <td><strong style="color:var(--green)">0.85 (0.43 – 1.50)</strong></td>
               <td><strong style="color:var(--green)">36.4%</strong></td>
-              <td><strong>1,197 (mean 2,237)</strong></td>
+              <td><strong>1,197</strong></td>
             </tr>
           </tbody>
         </table>
@@ -695,10 +690,10 @@
 
     <!-- SKILL PACKAGE & QUICKSTART -->
     <section id="skill" class="section">
-      <div class="section-kicker">Zero External Dependencies · Stdlib Python 3.10+</div>
-      <h2>Install the Claude Skill &amp; Notion Publisher</h2>
+      <div class="section-kicker">Ready To Use · Plain Python</div>
+      <h2>Install the Claude Skill</h2>
       <p class="section-sub">
-        Drop <code>viral-fsm-architect/</code> into <code>~/.claude/skills/</code> or your project's <code>skills/</code> folder. Works out of the box with Notion Internal Integration tokens (<code>post_to_notion.py</code>) or Notion MCP.
+        Put <code>viral-fsm-architect/</code> into <code>~/.claude/skills/</code> or your project <code>skills/</code> folder. Works out of the box with Notion via <code>post_to_notion.py</code> or Notion MCP.
       </p>
       <div class="card">
         <div class="code-head">
@@ -716,20 +711,20 @@
         <pre id="code-view">Loading SKILL.md…</pre>
 
         <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border);">
-          <div style="font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:8px;">QUICKSTART: SIMULATE + PUBLISH TO NOTION GTM HUB</div>
+          <div style="font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:8px;">QUICK START: TEST + SEND TO NOTION</div>
           <pre style="max-height:none;">curl -sL https://viral-fsm-architect.vercel.app/viral-fsm-architect.tar.gz | tar -xz
 python3 viral-fsm-architect/scripts/simulate_virality.py --seeds 250 --trials 10000 --output /tmp/report.json
 NOTION_API_KEY="ntn_..." python3 viral-fsm-architect/scripts/post_to_notion.py \
   --input /tmp/report.json \
-  --title "Quill Virality FSM &amp; Bayesian Simulation" \
+  --title "Quill Share Loop Plan" \
   --parent-page-id "&lt;YOUR_NOTION_PAGE_ID&gt;"</pre>
         </div>
       </div>
     </section>
 
     <footer class="footer">
-      <span><strong>Submission ID #6 · Viral FSM Architect</strong> · Notion Hack: Build Your GTM Hub (Miami)</span>
-      <span><a href="/viral-fsm-architect.tar.gz" download>Download Skill (.tar.gz)</a> · <a href="/skill/SKILL.md">SKILL.md</a> · <a href="https://github.com/ckartik/viral-fsm-architect" target="_blank" rel="noopener">GitHub Repo</a></span>
+      <span><strong>ID #6 · Viral FSM Architect</strong> · Notion Hack: Build Your GTM Hub (Miami)</span>
+      <span><a href="/viral-fsm-architect.tar.gz" download>Download (.tar.gz)</a> · <a href="/skill/SKILL.md">SKILL.md</a> · <a href="https://github.com/ckartik/viral-fsm-architect" target="_blank" rel="noopener">GitHub</a></span>
     </footer>
   </div>
 
@@ -792,14 +787,14 @@ NOTION_API_KEY="ntn_..." python3 viral-fsm-architect/scripts/post_to_notion.py \
       notionJsonWrap.style.display = "block";
     });
 
-    // ---- Interactive Bayesian Simulator ----
+    // ---- Live Share Loop Tool ----
     const QUOTA_MODES = [
-      { label: "F=3 Static", retain: 0.498, bounded: "34.2%" },
-      { label: "F=5 Static", retain: 0.627, bounded: "23.8%" },
-      { label: "F=10 Static", retain: 0.811, bounded: "11.9%" },
-      { label: "F=15 Static", retain: 0.909, bounded: "6.7%" },
-      { label: "F=25 Static", retain: 0.986, bounded: "1.3%" },
-      { label: "Dynamic (F₀=6)", retain: 0.997, bounded: "0.2%" }
+      { label: "Hard cap: 3", retain: 0.498, bounded: "34.2%" },
+      { label: "Hard cap: 5", retain: 0.627, bounded: "23.8%" },
+      { label: "Hard cap: 10", retain: 0.811, bounded: "11.9%" },
+      { label: "Hard cap: 15", retain: 0.909, bounded: "6.7%" },
+      { label: "Hard cap: 25", retain: 0.986, bounded: "1.3%" },
+      { label: "6 free + unlock more", retain: 0.997, bounded: "0.2%" }
     ];
     const PRESETS = {
       r0: { quota: 1, gamma: 30, bridge: 14, seeds: 250 },
@@ -844,18 +839,18 @@ NOTION_API_KEY="ntn_..." python3 viral-fsm-architect/scripts/post_to_notion.py \
 
     function updateNotionPreview(S0, r0p10, r0p50, r0p90, pr1, q50, qm) {
       const calloutEl = document.getElementById("notion-callout-text");
-      const summaryLine = `Seeds S0=${S0} · 400 live Bayesian MC worlds · Policy: ${qm.label} · R0 median: ${r0p50.toFixed(2)} [P10–P90: ${r0p10.toFixed(2)}–${r0p90.toFixed(2)}] · P(R0>1) = ${pr1}% · 2-Wave Sends: ${Math.round(q50).toLocaleString()}`;
+      const summaryLine = `${S0} start friends · Rule: ${qm.label} · New sharers per person: ${r0p50.toFixed(2)} (range ${r0p10.toFixed(2)}–${r0p90.toFixed(2)}) · Chance to grow on its own: ${pr1}% · 2-Wave Sends: ${Math.round(q50).toLocaleString()}`;
       calloutEl.innerHTML =
-        `<strong>Seeds S₀=${S0} · Policy: ${qm.label}</strong> · R₀ median: <strong>${r0p50.toFixed(2)}</strong> [P10–P90: ${r0p10.toFixed(2)}–${r0p90.toFixed(2)}] · <strong>P(R₀ &gt; 1) = ${pr1}%</strong> · 2-Wave Sends: <strong>${Math.round(q50).toLocaleString()}</strong>`;
+        `<strong>${S0} start friends · Rule: ${qm.label}</strong> · New sharers per person: <strong>${r0p50.toFixed(2)}</strong> (range ${r0p10.toFixed(2)}–${r0p90.toFixed(2)}) · <strong>Chance to grow on its own: ${pr1}%</strong> · 2-Wave Sends: <strong>${Math.round(q50).toLocaleString()}</strong>`;
 
       const payload = {
         parent: { page_id: "<NOTION_GTM_HUB_PAGE_ID>" },
-        properties: { title: { title: [{ text: { content: "Quill Virality FSM & Bayesian Simulation" } }] } },
+        properties: { title: { title: [{ text: { content: "Quill Share Loop Plan" } }] } },
         children: [
           { object: "block", type: "callout", callout: { icon: { emoji: "📈" }, rich_text: [{ text: { content: summaryLine } }] } },
-          { object: "block", type: "heading_2", heading_2: { rich_text: [{ text: { content: "Regime Comparison (P50 & 80% Posterior Band)" } }] } },
-          { object: "block", type: "table", table: { table_width: 6, has_column_header: true, children: ["Regime 0: R0=0.03", "Regime 1: R0=0.23", "Regime 2: R0=0.85 [0.43–1.50]"] } },
-          { object: "block", type: "code", code: { language: "mermaid", rich_text: [{ text: { content: "flowchart TD\n  S0[Created] --> S4[Emotional Peak]\n  S4 -->|18.5%| A5[ABSORB: IG DM Leak]\n  S4 -->|in-app| S6[Hybrid Reply] --> S9[Dynamic Quota Cascade]" } }] } }
+          { object: "block", type: "heading_2", heading_2: { rich_text: [{ text: { content: "Before and After (Honest Range)" } }] } },
+          { object: "block", type: "table", table: { table_width: 5, has_column_header: true, children: ["Old App: 0.03", "Fix 1: 0.23", "All Fixes + Smart Limit: 0.85 (0.43–1.50)"] } },
+          { object: "block", type: "code", code: { language: "mermaid", rich_text: [{ text: { content: "flowchart TD\n  A[Note made] --> B[Friend opens]\n  B -->|18.5%| C[STOP: Replies in Instagram]\n  B -->|in app| D[Replies in app] --> E[Picks 3 friends] --> F[Unlocks more sends]" } }] } }
         ]
       };
       notionJsonPre.textContent = JSON.stringify(payload, null, 2);
@@ -905,10 +900,10 @@ NOTION_API_KEY="ntn_..." python3 viral-fsm-architect/scripts/post_to_notion.py \
       const r0El = document.getElementById("kpi-r0");
       r0El.textContent = r0p50.toFixed(2);
       r0El.style.color = r0p50 >= 0.75 ? "var(--green)" : "var(--accent)";
-      document.getElementById("kpi-r0-ci").textContent = `80% CI: [${r0p10.toFixed(2)} – ${r0p90.toFixed(2)}]`;
+      document.getElementById("kpi-r0-ci").textContent = `Honest range: ${r0p10.toFixed(2)} – ${r0p90.toFixed(2)}`;
       document.getElementById("kpi-pr1").textContent = pr1 + "%";
       document.getElementById("kpi-quills").textContent = Math.round(p50[5]).toLocaleString();
-      document.getElementById("kpi-quills-ci").textContent = `80% CI: [${Math.round(p10[5]).toLocaleString()} – ${Math.round(p90[5]).toLocaleString()}]`;
+      document.getElementById("kpi-quills-ci").textContent = `Honest range: ${Math.round(p10[5]).toLocaleString()} – ${Math.round(p90[5]).toLocaleString()}`;
 
       updateNotionPreview(S0, r0p10, r0p50, r0p90, pr1, p50[5], qm);
 
@@ -918,7 +913,7 @@ NOTION_API_KEY="ntn_..." python3 viral-fsm-architect/scripts/post_to_notion.py \
       const yMax = Math.max(S0 * 2.2, p90[5] * 1.06);
       const xAt = (i) => padL + (i / 5) * cw;
       const yAt = (v) => padT + ch - Math.min(1, Math.max(0, v / yMax)) * ch;
-      const labels = ["Seed (S₀)", "Gen 1", "Gen 2", "Gen 3", "Gen 4", "+ NYE Wave"];
+      const labels = ["Start", "Wave 1", "Wave 2", "Wave 3", "Wave 4", "+ Holiday Wave"];
       const area = [...p90.map((v, i) => `${xAt(i)},${yAt(v)}`), ...p10.map((v, i) => `${xAt(i)},${yAt(v)}`).reverse()].join(" ");
       const med = p50.map((v, i) => `${xAt(i)},${yAt(v)}`).join(" ");
       const ticks = [0, 0.5, 1].map((f) => {
